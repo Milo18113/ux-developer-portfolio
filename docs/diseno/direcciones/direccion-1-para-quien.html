@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dirección 1 · Para quién</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.product {
+  --fondo: #ffffff; --texto: #0b0b0c; --suave: #5f5f66; --linea: #d9d9dd; --control: #85858c; --accion: #134d9c; --sobre-accion: #ffffff; --error: #b3172f; --hueco: #f1f1f3;
+  background: var(--fondo); color: var(--texto); font: 400 17px/1.55 'Instrument Sans', system-ui, sans-serif;
+}
+.product[data-tema=oscuro] { --fondo: #000000; --texto: #ffffff; --suave: #a6a6ae; --linea: #2b2b30; --control: #74747c; --accion: #8fb6f2; --sobre-accion: #000000; --error: #ff8b99; --hueco: #17171a; }
+.product :focus-visible { outline: 3px solid var(--accion); outline-offset: 4px; border-radius: 2px; }
+.w { max-width: 1360px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+
+.cab { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding-block: 18px; }
+.marca { font: italic 500 27px/1 'Newsreader', serif; text-decoration: none; margin-right: auto; padding: 10px 0; }
+.cab nav { display: flex; gap: 24px; }
+.cab nav a { text-decoration: none; padding: 11px 0; }
+.cab nav a:hover, .marca:hover { color: var(--accion); }
+.controles { display: flex; }
+.controles button { min-width: 44px; height: 44px; display: grid; place-items: center; font-weight: 600; border-radius: 4px; }
+.controles button:hover { color: var(--accion); }
+
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; background: var(--accion); color: var(--sobre-accion); font-weight: 600; border-radius: 4px; text-decoration: none; transition: opacity .15s; }
+.boton:hover { opacity: .88; } .boton:active { opacity: .75; }
+.boton:disabled { background: var(--hueco); color: var(--suave); cursor: default; opacity: 1; }
+.boton.secundario { background: none; color: var(--texto); box-shadow: inset 0 0 0 1px var(--control); }
+
+/* La frase: el índice del portafolio es una oración */
+.apertura { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(32px, 6vw, 96px); padding-block: clamp(20px, 4vh, 48px) 72px; align-items: start; }
+.frase { font: 400 clamp(29px, 3.5vw, 49px)/1.2 'Newsreader', serif; letter-spacing: -.012em; text-wrap: pretty; }
+.frase h1 { font: inherit; }
+.frase h1, .frase ul, .frase li { display: inline; }
+.frase a { color: var(--suave); text-decoration: none; transition: color .2s; }
+.frase a[data-activo] { color: var(--accion); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .14em; }
+.vista { position: sticky; top: 24px; }
+.vista .cuadro { background: var(--hueco); aspect-ratio: 4/3.6; display: grid; place-items: center; padding: 26px; overflow: hidden; }
+.vista img { max-height: 100%; max-width: 100%; min-height: 0; object-fit: contain; box-shadow: 0 1px 2px #0002, 0 12px 32px #0002; animation: entra .35s ease-out; }
+.vista .cuadro { grid-template-rows: minmax(0, 1fr); }
+@keyframes entra { from { opacity: 0; } }
+.vista .pie { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: baseline; justify-content: space-between; padding-top: 14px; }
+.vista .pie strong { font: 500 25px/1.2 'Newsreader', serif; }
+.vista .pie p { color: var(--suave); flex-basis: 100%; }
+.sin-captura { display: grid; place-items: center; text-align: center; color: var(--suave); padding: 24px; min-height: 200px; width: 100%; border: 1px dashed var(--control); }
+.estado { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+
+.sec { border-top: 1px solid var(--linea); padding-block: 72px; }
+.sec h2, .caso h2 { font: 500 34px/1.15 'Newsreader', serif; letter-spacing: -.01em; }
+.titulo { display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+.filtros { display: flex; gap: 22px; }
+.filtros button { min-height: 44px; color: var(--suave); border-bottom: 2px solid transparent; }
+.filtros button:hover { color: var(--texto); }
+.filtros [aria-pressed=true] { color: var(--texto); border-color: var(--accion); font-weight: 600; }
+.lista a { display: grid; grid-template-columns: 4fr 1.2fr 4fr 1fr 1.6fr; gap: 4px 20px; align-items: baseline; padding: 17px 0; border-top: 1px solid var(--linea); text-decoration: none; }
+.lista strong { font: 500 25px/1.2 'Newsreader', serif; }
+.lista a:hover strong { color: var(--accion); }
+.lista span { color: var(--suave); }
+
+.sobre { display: grid; grid-template-columns: 5fr 7fr; gap: 40px clamp(32px, 6vw, 96px); }
+.sobre > img { width: 100%; aspect-ratio: 4/4.6; object-fit: cover; }
+.sobre .bio { font: 400 clamp(22px, 2vw, 27px)/1.38 'Newsreader', serif; margin: 20px 0 16px; text-wrap: pretty; }
+.hobbies { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; border-top: 1px solid var(--linea); margin-top: 32px; padding-top: 20px; }
+.hobbies h3 { font-size: 17px; font-weight: 600; } .hobbies p, .contacto > div > p { color: var(--suave); }
+.contacto { display: grid; grid-template-columns: 5fr 7fr; gap: 32px clamp(32px, 6vw, 96px); }
+.contacto h2 { margin-bottom: 12px; }
+.formulario { display: grid; gap: 20px; }
+.campo label { display: block; font-weight: 600; margin-bottom: 6px; }
+.campo input, .campo textarea { width: 100%; min-height: 48px; padding: 11px 14px; background: var(--fondo); border: 1px solid var(--control); border-radius: 4px; resize: vertical; }
+.campo [aria-invalid] { border: 2px solid var(--error); padding: 10px 13px; }
+.campo :disabled { background: var(--hueco); color: var(--suave); }
+.campo .error { color: var(--error); margin-top: 6px; }
+.formulario .boton { justify-self: start; }
+.mensaje h3 { font: 500 27px/1.2 'Newsreader', serif; margin-bottom: 6px; } .mensaje .boton { margin-top: 18px; }
+.mensaje.fallo { border: 1px solid var(--error); border-radius: 4px; padding: 16px 18px; } .mensaje.fallo h3 { color: var(--error); font-size: 22px; }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 40px); background: var(--texto); color: var(--fondo); padding: 14px 20px; border-radius: 4px; z-index: 9; }
+
+.caso { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(32px, 6vw, 96px); padding-block: 12px 72px; }
+.caso > * { grid-column: 1 / -1; } .caso > section:not(.ancha) { grid-column: auto; }
+.volver { justify-self: start; padding: 10px 0; text-decoration: none; color: var(--suave); } .volver:hover { color: var(--accion); }
+.caso h1 { font-size: 17px; font-weight: 600; line-height: 1.5; outline: none; }
+.caso .para { margin-top: 8px; font: 400 clamp(34px, 5.4vw, 76px)/1.08 'Newsreader', serif; letter-spacing: -.02em; max-width: 19ch; text-wrap: balance; }
+.ficha { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px 24px; border-top: 1px solid var(--linea); padding-top: 16px; }
+.ficha dt { color: var(--suave); font-size: 15px; } .ficha dd { margin: 0; }
+.aviso { border-left: 1px solid var(--accion); padding: 4px 0 4px 16px; }
+.figura { background: var(--hueco); padding: clamp(16px, 4vw, 56px); } .figura img { margin: auto; max-height: 720px; box-shadow: 0 1px 2px #0002, 0 12px 32px #0002; }
+.caso section h2 { margin-bottom: 12px; } .caso section > p { font-size: 19px; max-width: 56ch; }
+.decisiones { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; margin-top: 20px; }
+.decisiones h3 { font-size: 18px; font-weight: 600; margin-bottom: 4px; } .decisiones p { color: var(--suave); }
+.siguiente { display: flex; flex-wrap: wrap; gap: 0 20px; align-items: baseline; border-top: 1px solid var(--linea); padding-top: 24px; text-decoration: none; }
+.siguiente strong { font: 500 clamp(32px, 4vw, 52px)/1.2 'Newsreader', serif; } .siguiente:hover strong { color: var(--accion); }
+
+@media (max-width: 860px) {
+  .apertura, .sobre, .contacto { grid-template-columns: minmax(0, 1fr); }
+  .caso > section:not(.ancha) { grid-column: 1 / -1; }
+  .vista { position: static; }
+  .cab nav { order: 3; flex-basis: 100%; justify-content: space-between; border-top: 1px solid var(--linea); }
+  .cab .boton { min-height: 44px; padding: 0 16px; }
+  .cab { gap: 8px 8px; }
+  .sec { padding-block: 52px; }
+  .lista a { grid-template-columns: 1fr auto; } .lista .rol, .lista .anio { display: none; } .lista .rama { grid-row: 2; } .lista .estado { grid-column: 2; grid-row: 1; }
+}
+/* El título recibe el foco por código al abrir un caso; no es un control */
+.product .caso h1:focus-visible { outline: none; }
+@media (max-width: 380px) { .cab .boton { padding: 0 12px; font-size: 15px; } .cab .controles button { min-width: 40px; } .cab { column-gap: 4px; } .cab .marca { font-size: 23px; } }
+</style>
+<link rel="stylesheet" href="placeholders.css"></head>
+<body>
+<div class="tile-frame">
+  <nav class="tile-nav" aria-label="Direcciones"><a href="direccion-1-para-quien.html" aria-current="page">1 · Para quién</a><a href="direccion-2-lo-que-hay-detras.html">2 · Lo que hay detrás</a><a href="direccion-3-un-marco.html">3 · Un marco</a><a href="direccion-4-cables.html">4 · Cables</a></nav>
+  <p>Dirección 1 de 3</p>
+  <h1>Para quién</h1>
+  <p>El portafolio es una sola oración: «Diseño y programo para…», y cada persona que nombra lleva a un proyecto. Las capturas aparecen al pasar por la frase. El tema claro u oscuro lo elige quien visita.</p>
+  <ul class="chips"><li>Empático</li><li>Elegante</li><li>Preciso</li></ul>
+</div>
+<main class="product" id="producto"></main>
+<div class="tile-frame">
+  <h2>En el celular</h2>
+  <p>La misma página, en un marco de 390 px. Se puede usar.</p>
+  <div class="telefonos">
+    <figure class="telefono"><iframe title="Inicio en celular, tema claro" src="direccion-1-para-quien.html?solo=1"></iframe><figcaption>Inicio, tema claro</figcaption></figure>
+    <figure class="telefono"><iframe title="Caso en celular, tema oscuro" src="direccion-1-para-quien.html?solo=1&tema=oscuro#/proyecto/medibase"></iframe><figcaption>Caso MediBase, tema oscuro</figcaption></figure>
+  </div>
+</div>
+<div class="tile-frame">
+  <h2>Cómo la vive cada visitante</h2>
+  <div class="visitas">
+    <div><h3>Reclutador, con un minuto</h3><p>Lee una oración y ya sabe qué hace Emilio y para quién. El CV está arriba, siempre a la vista.</p></div>
+    <div><h3>Cliente, desde el celular</h3><p>Busca a alguien parecido a su público en la frase, abre ese caso y escribe.</p></div>
+    <div><h3>Líder de diseño, antes de la entrevista</h3><p>Entra al caso: la persona, el problema, lo que se hizo y las decisiones.</p></div>
+  </div>
+</div>
+<div class="tile-frame"><h2>Estados</h2><p>El formulario cuando algo falta, mientras envía, cuando falla y cuando llega. El vacío está en Hobbies; el proyecto sin capturas, en TerraQuake.</p></div>
+<div class="estados">
+  <div><p>Datos por corregir</p><div class="product" data-form="errores"></div></div><div><p>Enviando</p><div class="product" data-form="enviando"></div></div>
+  <div><p>No se pudo enviar</p><div class="product" data-form="fallo"></div></div><div><p>Enviado</p><div class="product" data-form="enviado"></div></div>
+</div>
+<div class="tile-frame">
+  <h2>Color y letra</h2>
+  <p>Newsreader para la frase y los títulos; Instrument Sans para lo demás. Un solo acento: tu azul, con una versión clara para el fondo negro.</p>
+  <ul class="muestras"><li><i style="background:#fff"></i>Blanco<br>#ffffff</li><li><i style="background:#000"></i>Negro<br>#000000</li><li><i style="background:#134d9c"></i>Steel Azure, sobre blanco<br>#134d9c · 8.17:1</li><li><i style="background:#8fb6f2"></i>Azul claro, sobre negro [SUPUESTO]<br>#8fb6f2</li></ul>
+</div>
+<script src="comun.js"></script>
+<script>
+const { proyectos, estado: e, L, T, visibles, imagen, etiqueta } = P;
+const cab = () => `<header class="cab w"><a class="marca" href="#/">Emilio P.</a><nav aria-label="Principal"><a href="#/proyectos">${T('proyectos')}</a><a href="#/sobre">${T('sobre')}</a><a href="#/contacto">${T('escribeme')}</a></nav>${P.controles(true)}${P.cv()}</header>`;
+const vista = (p) => `<div class="cuadro">${imagen(p, { movil: p.forma === 'movil' })}</div><div class="pie"><strong>${p.nombre}</strong>${etiqueta(p)}<p>${L(p.rol)}</p></div>`;
+const frase = () => { const v = visibles(), y = e.lang === 'es' ? ' y ' : ' and ';
+  return `<div class="frase"><h1>${e.lang === 'es' ? 'Soy Emilio Puga. Diseño y programo para' : 'I’m Emilio Puga. I design and code for'}</h1> <ul>${v.map((p, i) => `<li><a href="#/proyecto/${p.id}" id="p-${p.id}" data-p="${p.id}" ${p.id === e.activo ? 'data-activo' : ''}>${L(p.para)}</a>${i === v.length - 1 ? '.' : i === v.length - 2 ? y : ', '}</li>`).join('')}</ul></div>`; };
+const inicio = () => `${cab()}
+  <div class="apertura w">${frase()}<div class="vista" aria-live="off">${vista(proyectos.find((p) => p.id === e.activo))}</div></div>
+  <section class="w" id="s-proyectos"><div class="sec"><div class="titulo"><h2>${T('proyectos')}</h2>${P.filtros()}</div>
+    <ul class="lista">${visibles().map((p) => `<li><a href="#/proyecto/${p.id}"><strong>${p.nombre}</strong><span class="rama">${T(p.rama)}</span><span class="rol">${L(p.rol)}</span><span class="anio">${p.anio}</span>${etiqueta(p)}</a></li>`).join('')}</ul></div></section>
+  <section class="w" id="s-sobre"><div class="sec sobre"><img src="img/retrato-bn.webp" alt="Emilio Puga se acomoda los lentes de sol y sonríe"><div><h2>${T('sobre')}</h2><p class="bio">${T('bio1')}</p><p>${T('bio2')}</p>
+    <div class="hobbies"><div><h3>${T('foto')}</h3><p>${T('fotoVacio')}</p></div><div><h3>${T('dj')}</h3><p>${T('djVacio')}</p></div></div></div></div></section>
+  <section class="w" id="s-contacto"><div class="sec contacto"><div><h2>${T('contactoT')}</h2><p>${T('contactoS')}</p></div><div data-contacto>${P.formulario()}</div></div></section>`;
+const despues = () => document.querySelectorAll('#producto .frase a').forEach((a) => ['mouseenter', 'focus'].forEach((ev) => a.addEventListener(ev, () => {
+  if (e.activo === a.dataset.p) return; e.activo = a.dataset.p;
+  document.querySelector('.frase [data-activo]')?.removeAttribute('data-activo'); a.setAttribute('data-activo', '');
+  document.querySelector('#producto .vista').innerHTML = vista(proyectos.find((p) => p.id === e.activo));
+})));
+P.iniciar({ inicio, casoDe: (p) => `${cab()}<div class="w">${P.caso(p)}</div>`, tema: 'claro', despues });
+</script>
+</body>
+</html>

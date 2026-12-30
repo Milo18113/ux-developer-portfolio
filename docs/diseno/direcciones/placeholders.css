@@ -1,0 +1,6 @@
+/* Reemplaza las capturas de proyectos por bloques grises mientras no haya imágenes nuevas.
+   La imagen conserva su tamaño, pero su contenido queda fuera de vista. Para volver a verlas, quita el <link> a este archivo. */
+img[src*="img/"]:not([src*="retrato"]) { object-fit: none !important; object-position: -9999px 0 !important; background: #cfcfd3; }
+[data-tema=oscuro] img[src*="img/"]:not([src*="retrato"]), .negro img[src*="img/"]:not([src*="retrato"]), [data-fondo=negro] img[src*="img/"]:not([src*="retrato"]) { background: #36363a; }
+/* Letras con la captura adentro (labs/conceptos-ronda-2) */
+[style*="--img"] { --img: linear-gradient(#8a8a90, #8a8a90) !important; }

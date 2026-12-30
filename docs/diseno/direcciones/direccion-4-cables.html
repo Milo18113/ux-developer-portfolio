@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dirección 4 · Cables</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="../labs/tipografia-color/fuentes.css">
+<style>
+.product {
+  --fondo: #000; --texto: #fff; --suave: #a8a8ae; --control: #77777e; --hueco: #36363a; --g: 4.5px;
+  --display: 'Lab Syne'; --peso: 730; --esp: -.035em; --k: 1; --lectura: 'Lab Familjen Grotesk';
+  background: var(--fondo); color: var(--texto); font: 400 18px/1.5 var(--lectura), system-ui, sans-serif; position: relative; overflow-x: clip;
+}
+.product[data-tema=claro] { --fondo: #fff; --texto: #000; --suave: #5b5b61; --control: #82828a; --hueco: #d3d3d7; }
+.product :focus-visible { outline: 3px solid var(--texto); outline-offset: 4px; border-radius: 6px; }
+.product h1:focus-visible { outline: none; }
+.w { max-width: 1440px; margin: 0 auto; padding-inline: var(--m); } .product { --m: clamp(20px, 3.4vw, 52px); }
+.d { font-family: var(--display); font-weight: var(--peso); letter-spacing: var(--esp); line-height: 1; }
+
+.cab { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; padding-block: 14px; }
+.marca { text-decoration: none; font-weight: 700; font-size: 20px; padding: 10px 0; margin-right: auto; }
+.cab nav { display: flex; gap: 28px; }
+.enl { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; position: relative; }
+.enl::after { content: ''; position: absolute; left: 0; right: 0; bottom: 7px; height: 3px; border-radius: 3px; background: var(--c, var(--c2)); transform: scaleX(0); transform-origin: right; transition: transform .35s cubic-bezier(.6, 0, .2, 1); }
+.enl:hover::after, .enl:focus-visible::after { transform: scaleX(1); transform-origin: left; }
+.controles { display: flex; } .controles button { min-width: 44px; height: 44px; display: grid; place-items: center; font-weight: 600; }
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 99px; background: var(--texto); color: var(--fondo); font-weight: 650; text-decoration: none; white-space: nowrap; }
+.boton.secundario { background: none; color: var(--texto); box-shadow: inset 0 0 0 1.5px var(--control); }
+.boton.secundario:hover { box-shadow: inset 0 0 0 2.5px var(--texto); }
+.boton:disabled { background: var(--hueco); color: var(--texto); cursor: default; }
+.boton svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.boton svg path { stroke-dasharray: 1; }
+.boton:hover svg path, .boton:focus-visible svg path { animation: dibuja .55s both; } .boton:hover svg path + path { animation-delay: .2s; }
+
+/* ---------- Los cables ---------- */
+.red { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.red path { fill: none; stroke: var(--c, var(--control)); stroke-width: var(--g); stroke-linecap: round; stroke-linejoin: round; }
+.red .det { stroke-width: calc(var(--g) * .7); }
+.red .toma { fill: var(--fondo); stroke: var(--c); stroke-width: var(--g); }
+.dib { stroke-dasharray: 1; animation: dibuja var(--dur, .9s) cubic-bezier(.55, 0, .3, 1) var(--t, 0s) both; }
+@keyframes dibuja { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.red .toma.entra { transform-box: fill-box; transform-origin: center; animation: enchufa .35s cubic-bezier(.3, 1.8, .5, 1) var(--t, 0s) both; }
+@keyframes enchufa { from { transform: scale(0); } to { transform: scale(1); } }
+/* Detalles que responden: la hoja se escribe, el código se escribe, los puntos saltan */
+.anima .escribe { stroke-dasharray: 1; animation: dibuja .4s calc(var(--n) * .13s) both; }
+.anima .salta { animation: salta .5s calc(var(--n) * .11s) both; }
+.aguja { transform-box: view-box; transform: rotate(38deg); } .anima .aguja { animation: acelera .8s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes acelera { from { transform: rotate(-78deg); } }
+@keyframes salta { 40% { transform: translateY(-7px); } }
+
+/* ---------- Portada ---------- */
+/* Capas: cables, nombre y ramas, foto, y al frente los botones */
+.hero { position: relative; isolation: isolate; } .hero > .red { z-index: 0; }
+.puntos { position: absolute; z-index: 0; left: 0; pointer-events: none; } .cab { position: relative; z-index: 1; }
+/* Contorno de luz de la foto, al 30 % */
+:root:not(.sin-fondo) .persona { --l1: 16.5%; --l2: 8.4%; filter: drop-shadow(-1px 0 2.2px color-mix(in srgb, var(--c1) var(--l1), transparent)) drop-shadow(2px -1px 6.5px color-mix(in srgb, var(--c2) var(--l2), transparent)); }
+:root:not(.sin-fondo) [data-tema=claro] .persona { --l1: 9%; --l2: 5.4%; }
+.hero .rejilla { position: relative; height: clamp(660px, calc(100svh - 74px), 860px); }
+.hero h1 { position: relative; z-index: 1; width: max-content; padding-top: 34px; font-size: calc(8.4vw * var(--k) * var(--an, 1)); line-height: 1; margin-left: -.04em; white-space: nowrap; word-spacing: .12em; }
+@media (min-width: 1440px) { .hero h1 { font-size: calc(121px * var(--k) * var(--an, 1)); } }
+.persona { position: absolute; z-index: 2; left: 0; bottom: 0; height: var(--alto, 520px); width: auto; max-width: none; pointer-events: none; }
+.pie { position: absolute; z-index: 3; left: var(--m); bottom: 28px; max-width: var(--pie, 300px); }
+.hero .lema { position: absolute; z-index: 3; left: var(--m); top: var(--lema-y, 190px); max-width: var(--lema-x, 260px); font-size: 20px; line-height: 1.3; text-wrap: balance; }
+.acciones { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.pausa { width: 48px; height: 48px; display: grid; place-items: center; color: var(--suave); border-radius: 50%; } .pausa:hover { color: var(--texto); }
+.pausa path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+@media (prefers-reduced-motion: reduce) { .pausa { display: none; } } /* ahí la rejilla ya está quieta */
+/* Se apoya abajo y ocupa el 72 % del alto disponible (85 %): el espacio entre ramas que eligió Emilio */
+.ramas { position: absolute; z-index: 1; bottom: 15%; right: var(--m); width: 34%; height: calc(85% * .72); display: flex; flex-direction: column; }
+.rama { position: relative; display: flex; align-items: flex-end; flex: 1; padding-bottom: 13px; }
+.rama a::after { content: ''; position: absolute; inset: 0; } /* toda la rama se puede tocar, también el ícono */
+.rama a { text-decoration: none; font-size: calc(clamp(22px, 2.4vw, 34px) * var(--k) * var(--ajuste, 1)); white-space: nowrap; }
+.hueco { background: var(--hueco); border-radius: 10px; aspect-ratio: 16/10; display: block; }
+
+/* ---------- Secciones ---------- */
+.sec { padding-top: 104px; }
+.sec h2, .caso h1 { font-size: calc(clamp(40px, 6vw, 84px) * var(--k)); }
+/* ---------- Mis habilidades ---------- */
+/* Selector: un solo cable. El tramo elegido toma su color y dibuja su ícono. Lo usan Mis habilidades y Proyectos */
+.selector { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 16px; }
+.tramo { text-align: left; padding: 26px 0 30px; min-height: 80px; color: var(--suave); font-size: calc(clamp(18px, 1.6vw, 23px) * var(--k)); white-space: nowrap; }
+.tramo:hover, .tramo:is([aria-selected=true], [aria-pressed=true]) { color: var(--texto); }
+.panel { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(32px, 5vw, 80px); margin-top: 34px; }
+/* .lado mide lo mismo que los ejemplos: el párrafo acompaña la lectura y se detiene antes de los proyectos */
+.panel .texto { position: sticky; top: calc(40px + var(--barra, 0px)); font-size: clamp(20px, 1.75vw, 25px); line-height: 1.45; }
+.pieza .hueco, .tarjeta .hueco { aspect-ratio: auto; }
+.pieza .hueco { display: flex; flex-direction: column; justify-content: flex-end; padding: 16px 18px; font-size: 16px; line-height: 1.35; overflow: hidden; }
+.pieza figcaption { margin-top: 10px; font-weight: 650; }
+.mosaico { display: flex; flex-wrap: wrap; gap: 16px 14px; --fila: clamp(200px, 17vw, 250px); }
+.mosaico .pieza { flex: 1 1 0; min-width: 0; } .mosaico .pieza:first-child { flex: 0 0 100%; } .mosaico .pieza:first-child .hueco { aspect-ratio: 16/9; }
+.mosaico .pieza:not(:first-child) .hueco { height: var(--fila); padding: 12px; } .mosaico .pieza.movil { flex: 0 0 calc(var(--fila) * .68); }
+.pruebas { grid-column: 1/-1; margin-top: 28px; } .pruebas h3 { font-size: 24px; font-weight: 650; }
+.tarjetas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px 20px; margin-top: 16px; }
+.tarjeta a { display: block; text-decoration: none; } .tarjeta .hueco { aspect-ratio: 16/11; }
+.tarjeta strong { display: block; font-size: calc(21px * var(--k)); margin-top: 14px; overflow-wrap: anywhere; } .tarjeta p { color: var(--suave); line-height: 1.35; margin-top: 6px; } .tarjeta a:hover p { color: var(--texto); }
+.pruebas .boton { margin-top: 28px; }
+[data-linea] { position: relative; } .tit { padding-right: 150px; } .sec .tit h2 { font-size: calc(clamp(38px, 5vw, 70px) * var(--k)); }
+.columnas { display: grid; grid-template-columns: 1fr repeat(4, var(--col)); font-weight: 600; font-size: 16px; margin-top: 8px; } .columnas p { padding-left: 8px; }
+.lista { --col: clamp(104px, 11.4vw, 150px); }
+.fila { display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--col) * 4); min-height: 122px; align-items: end; padding: 30px 0 16px; text-decoration: none; }
+.fila strong { display: block; font-size: calc(33px * var(--k)); } .fila .p { color: var(--suave); display: block; padding-right: 24px; margin-top: 6px; line-height: 1.35; }
+.fila .red { --g: 3.5px; } .fila:hover .p { color: var(--texto); }
+.sobre { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(32px, 6vw, 96px); align-items: start; margin-top: 60px; }
+.sobre img { width: 100%; height: auto; border-radius: 10px; } .sobre .bio { font-size: clamp(21px, 2vw, 27px); line-height: 1.4; margin-bottom: 18px; }
+.hobbies { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 30px; } .hobbies h3 { font-size: 21px; font-weight: 650; margin-top: 16px; } .hobbies p { color: var(--suave); }
+.ico { height: 104px; }
+.contacto { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px clamp(32px, 6vw, 96px); padding-block: 40px 96px; } .contacto .sub { font-size: 20px; max-width: 26em; }
+
+/* ---------- Formulario: cada campo es un cable ---------- */
+.campo { margin-bottom: 26px; } .campo label { font-weight: 650; display: block; }
+.campo .caja { position: relative; } .campo input, .campo textarea { display: block; width: 100%; min-height: 50px; padding: 8px 2px 14px; background: none; border: 0; border-radius: 0; resize: none; font-size: 20px; }
+.product .campo :is(input, textarea):focus-visible { outline: none; }
+.campo .red { --g: 2.5px; } .campo:focus-within .red { --g: 5.5px; --c: var(--c4); }
+.campo .error { font-weight: 600; margin-top: 8px; display: flex; gap: 8px; } .campo .error[hidden] { display: none; } .campo .error::before { content: '!'; flex: none; width: 21px; height: 21px; margin-top: 3px; border-radius: 50%; border: 2px solid; font-size: 14px; line-height: 17px; text-align: center; }
+.campo:has([aria-invalid]) .red { --c: var(--texto); }
+.campo :disabled { color: var(--suave); }
+.mensaje h3 { font-size: 27px; font-weight: 650; line-height: 1.2; margin-top: 18px; } .mensaje p { margin: 8px 0 22px; }
+.envio { position: relative; height: 40px; margin-top: 10px; } .envio .red { overflow: hidden; } .envio path { --c: var(--c4); stroke-dasharray: 30 22; animation: viaja .5s linear infinite; } @keyframes viaja { to { stroke-dashoffset: -52; } }
+
+/* ---------- Caso ---------- */
+.caso { padding-bottom: 80px; } .caso h1 { font-size: calc(clamp(42px, 9vw, 132px) * var(--k)); margin: 22px 0 0 -.03em; overflow-wrap: anywhere; } .caso .para { font-size: clamp(21px, 2.2vw, 29px); line-height: 1.35; margin-top: 18px; max-width: 26em; }
+.usadas { margin-top: 22px; } .usada { display: flex; align-items: flex-end; gap: 6px 22px; min-height: 104px; padding: 0 150px 14px 0; } .usada .d { font-size: calc(29px * var(--k)); flex: 0 0 9.4em; } .usada .pr { font-size: 20px; }
+.figuras { margin-top: 84px; display: flex; gap: 20px; justify-content: center; } .figuras .hueco { width: 100%; } .figuras.movil .hueco { aspect-ratio: 9/18; max-width: 270px; border-radius: 26px; } .figuras.juego .hueco { aspect-ratio: 16/9; }
+.cuerpo { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px clamp(32px, 6vw, 96px); margin-top: 72px; }
+.ficha dt { color: var(--suave); font-size: 16px; } .ficha dd { font-weight: 600; margin-bottom: 14px; padding: 0; } .estado { display: inline-flex; align-items: center; gap: 8px; }
+.cuerpo h2 { font-size: 24px; font-weight: 650; margin-bottom: 8px; } .cuerpo section { margin-bottom: 40px; } .cuerpo section > p { font-size: 21px; max-width: 34em; }
+.decisiones { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 26px 32px; } .decisiones h3 { font-size: 20px; font-weight: 650; line-height: 1.3; } .decisiones p { color: var(--suave); margin-top: 4px; }
+.siguiente { display: block; text-decoration: none; min-height: 140px; padding-bottom: 20px; margin-top: 20px; } .siguiente strong { display: block; font-size: calc(clamp(34px, 5.4vw, 74px) * var(--k)); }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 40px); background: var(--texto); color: var(--fondo); padding: 14px 22px; border-radius: 99px; z-index: 30; font-weight: 600; }
+
+@media (max-width: 1000px) {
+  .product { --g: 4px; }
+  /* Dos filas: arriba la firma, Escríbeme y los controles; abajo las secciones */
+  .cab { gap: 0 14px; } .cab nav { display: contents; } .cab::after { content: ''; order: 2; width: 100%; }
+  .cab .enl { order: 3; margin-right: 8px; } .cab .enl[href$=contacto] { order: 1; margin: 0; } .cab .controles { order: 1; }
+  .hero .rejilla { height: auto; } .hero h1 { padding-top: 14px; font-size: calc(13.4vw * var(--k) * var(--an, 1)); word-spacing: 0; }
+  .hero .lema { font-size: clamp(16px, 4.7vw, 20px); line-height: 1.25; }
+  .persona { position: relative; display: block; margin-top: -3.6vw; }
+  .pie { position: static; max-width: none; padding: 24px 44px 0 0; }
+  .ramas { position: static; width: auto; height: auto; margin-top: 14px; } .rama { flex: none; height: 92px; padding-bottom: 12px; } .rama a { font-size: calc(28px * var(--k) * var(--ajuste, 1)); }
+  .selector { grid-template-columns: 1fr 1fr; } .tramo { min-height: 72px; padding: 22px 0 26px; font-size: calc(17px * var(--k)); }
+  .panel { grid-template-columns: minmax(0, 1fr); margin-top: 22px; } .lado { order: -1; } .panel .texto { position: static; } .tarjetas { grid-template-columns: 1fr 1fr; gap: 26px 16px; }
+  .pieza .hueco { padding: 12px; }
+  .sec { padding-top: 76px; } .tit { padding-right: 96px; } .columnas { display: none; }
+  .lista { --col: 25%; } .fila { display: block; padding: 34px 0 90px; } .fila .p { padding: 0; }
+  .sobre, .contacto, .cuerpo { grid-template-columns: minmax(0, 1fr); } .sobre { margin-top: 44px; } .hobbies { grid-template-columns: 1fr; } .cuerpo { margin-top: 48px; gap: 28px; }
+  .cuerpo .ficha { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  .usada { flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 26px 104px 12px 0; min-height: 112px; } .usada .d { flex: none; } .usada .pr { font-size: 17px; line-height: 1.3; }
+  .figuras { gap: 10px; margin-top: 60px; } .figuras.movil .hueco { border-radius: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .product *, .product *::after { animation-delay: 0s !important; animation-iteration-count: 1 !important; } }
+
+/* Barra de prueba: NO es parte del sitio */
+.probar { position: sticky; top: 0; z-index: 20; background: #e9e9ea; border-bottom: 1px solid #8a8a90; padding-block: 10px !important; display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; }
+.probar div { display: flex; flex-wrap: wrap; gap: 6px; } .probar button { min-height: 44px; padding: 4px 12px; border: 1px solid #77777e; border-radius: 9px; background: #fff; font-size: 17px; } .probar button[aria-pressed=true] { box-shadow: 0 0 0 2px #000; border-color: #000; }
+.probar i { display: inline-block; width: 15px; height: 20px; vertical-align: middle; } .probar i:first-child { border-radius: 5px 0 0 5px; } .probar i:last-child { border-radius: 0 5px 5px 0; }
+.probar details { width: 100%; } .probar summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-size: 16px; } .probar summary::before { content: '+'; width: 20px; font-size: 20px; } .probar details[open] summary::before { content: '−'; } .probar details > div { display: inline-flex; margin: 0 16px 8px 0; }
+.probar img { width: 40px; height: 40px; border-radius: 7px; display: block; } .probar button:has(img) { padding: 4px; }
+.muestra-letra { background: #000; color: #fff; border-radius: 12px; padding: 22px 26px; margin-top: 18px; overflow: hidden; } .muestra-letra p { max-width: none; white-space: nowrap; font-size: clamp(24px, 4.2vw, 58px); line-height: 1.15; letter-spacing: -.035em; } .muestra-letra small { display: block; font: 400 15px/1.5 'Instrument Sans'; letter-spacing: 0; color: #b5b5bb; margin-bottom: 12px; white-space: normal; }
+@media (max-width: 1000px) { .probar { position: static; } }
+@media (max-width: 345px) { .cab { column-gap: 8px; } .cab .enl { margin-right: 0; } }
+</style>
+</head>
+<body>
+<div class="tile-frame">
+  <nav class="tile-nav" aria-label="Direcciones"><a href="direccion-1-para-quien.html">1 · Para quién</a><a href="direccion-2-lo-que-hay-detras.html">2 · Lo que hay detrás</a><a href="direccion-3-un-marco.html">3 · Un marco</a><a href="direccion-4-cables.html" aria-current="page">4 · Cables</a><a href="direccion-4-cables-v2.html">4 · Cables, versión 2</a></nav>
+  <h1>Dirección 4: Cables</h1>
+  <p>Los cuatro cables salen de una misma raíz, pasan detrás de mí y se abren: cada rama lleva una habilidad y dibuja su ícono. Toca una habilidad y llegas a su pestaña, con ejemplos y proyectos. A la izquierda de la foto, los cables son cuerdas. Detrás, una rejilla de puntos se enciende con la corriente y con el cursor.</p>
+  <ul class="chips"><li>Empático</li><li>Elegante</li><li>Preciso</li></ul>
+</div>
+<div class="tile-frame probar" id="probar" role="group" aria-label="Probar frase, letra, color y foto"></div>
+<main class="product" id="producto"></main>
+<div class="tile-frame">
+  <h2>En el celular</h2>
+  <p>La misma página, en un marco de 390 px. Se puede usar.</p>
+  <div class="telefonos">
+    <figure class="telefono"><iframe title="Inicio en celular" src="direccion-4-cables.html?solo=1"></iframe><figcaption>Inicio</figcaption></figure>
+    <figure class="telefono"><iframe title="Caso en celular" src="direccion-4-cables.html?solo=1#/proyecto/medibase"></iframe><figcaption>Caso MediBase</figcaption></figure>
+  </div>
+</div>
+<div class="tile-frame"><h2>Estados</h2><p>Cada campo es un cable: se engrosa al escribir, se dobla si falta algo y lleva corriente al enviar. Si falla, el cable se suelta. El estado vacío está en Hobbies.</p></div>
+<div class="estados">
+  <div><p>Datos por corregir</p><div class="product" data-form="errores"></div></div><div><p>Enviando</p><div class="product" data-form="enviando"></div></div>
+  <div><p>No se pudo enviar</p><div class="product" data-form="fallo"></div></div><div><p>Enviado</p><div class="product" data-form="enviado"></div></div>
+</div>
+<div class="tile-frame">
+  <h2>Letras para comparar</h2>
+  <p>Syne se ensancha con el peso. Entre 700 y 800 hay puntos medios que conservan su carácter.</p>
+  <div class="muestra-letra" id="letras"></div>
+  <p style="margin-top:18px">[SUPUESTO] Con Syne, la letra de lectura es Familjen Grotesk, porque comparte los remates planos de Syne y se lee bien en tamaños chicos. Los colores son la paleta Azul a verde agua, hasta que elijas otra. Los bloques grises van donde irán las imágenes nuevas de los proyectos.</p>
+</div>
+<script src="comun.js"></script>
+<script src="direccion-4-rejilla.js"></script>
+<script src="direccion-4-cuerda.js"></script>
+<script>
+/* ---------- Datos ---------- */
+const { proyectos, estado: e, L, T } = P;
+const t = (es, en) => ({ es, en });
+const HAB = [t('Diseño', 'Design'), t('Interacción', 'Interaction'), t('Código', 'Code'), t('Comunicación', 'Communication')];
+// Evidencia por habilidad, de la más fuerte a la menos. Sale de las decisiones y roles de comun.js
+const PRUEBAS = [
+  { interact2hack: t('Lo vencido se ve primero', 'Overdue tasks show first'), medibase: t('La forma dice qué es', 'The shape says what it is'), 'otter-jam': t('La velocidad es un velocímetro', 'Speed is a speedometer'), 'profesor-go': t('Un mapa que se parece al campus', 'A map that looks like campus'), 'carlitos-co': t('El stock se ve al facturar', 'Stock is visible while invoicing') },
+  { 'otter-jam': t('Las barras tiemblan cuando te dan', 'The bars shake when you get hit'), 'profesor-go': t('La animación del encuentro', 'The encounter animation'), medibase: t('Pensada para usarse con teclado', 'Made for the keyboard'), interact2hack: t('La navegación cambia de lugar', 'Navigation changes place') },
+  { medibase: t('App de escritorio con Vue y Electron', 'Desktop app with Vue and Electron'), 'carlitos-co': t('El acceso se corta al instante', 'Access ends instantly'), terraquake: t('Capa de datos con BLoC y SQLite', 'Data layer with BLoC and SQLite'), interact2hack: t('Frontend con React y Supabase', 'Frontend with React and Supabase'), 'profesor-go': t('Interfaz en Flutter', 'Interface in Flutter'), 'otter-jam': t('Interfaz en Godot', 'Interface in Godot'), 'paulas-desserts': t('Conexión con el catálogo', 'Catalog connection') },
+  { 'paulas-desserts': t('Dos caminos claros para pedir', 'Two clear ways to order'), medibase: t('Entrevista y prueba con la doctora', 'Interview and test with the doctor'), interact2hack: t('El cliente aprobó el recorrido', 'The client approved the flow') },
+];
+const RUTAS = ['diseno', 'interaccion', 'codigo', 'comunicacion'];
+// [SUPUESTO] Borradores: salen de los datos de comun.js y falta que Emilio los apruebe
+const PARRAFOS = [
+  t('Antes de dibujar una pantalla, averiguo quién la va a usar. De ahí salen la jerarquía, el color y la forma. En MediBase, la historia clínica es vertical y lleva un clip, como en el consultorio, y la receta es horizontal: se distinguen sin leer el título. Me gusta que algo se vea bien, y más me gusta que se entienda.',
+    'Before I draw a screen, I find out who will use it. Hierarchy, color and shape come from there. In MediBase, the medical record is vertical and has a clip, like in the doctor’s office, and the prescription is horizontal: you can tell them apart without reading the title. I like it when something looks good, and I like it more when it makes sense.'),
+  t('Una interfaz también se siente. Me fijo en lo que pasa después de cada clic: qué se mueve, qué responde y cuánto tardas en entenderlo. En Otter Jam, las barras tiemblan cuando te dan y la velocidad se lee de reojo. En MediBase la prioridad fue otra: que todo fluya con el teclado, porque la doctora lo prefiere al mouse.',
+    'You also feel an interface. I look at what happens after each click: what moves, what responds and how long it takes you to get it. In Otter Jam, the bars shake when you get hit and you read your speed at a glance. MediBase had a different priority: everything had to flow from the keyboard, because the doctor prefers it to the mouse.'),
+  t('Lo que diseño también lo programo, así que sé cuánto cuesta cada decisión y cuál vale la pena. He trabajado en apps de escritorio con Vue y Electron, paneles web con React y Vue, apps móviles con Flutter e interfaces de juego en Godot. Elijo la herramienta según el proyecto y separo los datos de la interfaz, para cambiar una sin romper la otra.',
+    'I build what I design, so I know what each decision costs and which ones are worth it. I have worked on desktop apps with Vue and Electron, web dashboards with React and Vue, mobile apps with Flutter and game interfaces in Godot. I choose the tool to fit the project, and I keep data and interface apart so one can change without breaking the other.'),
+  t('Escucho antes de proponer y muestro antes de dar algo por terminado. Para MediBase entrevisté a la doctora y probé el prototipo con ella. En Interact2Hack presenté la demo y el cliente aprobó el recorrido. También cuido las palabras de la interfaz: un botón claro y un error que dice cómo arreglarlo son parte del diseño.',
+    'I listen before I propose, and I show my work before I call it done. For MediBase, I interviewed the doctor and tested the prototype with her. For Interact2Hack, I presented the demo and the client approved the flow. I also care about the words in the interface: a clear button and an error that tells you how to fix it are part of the design.'),
+];
+// Tres ejemplos por habilidad, el primero grande. nota: qué imagen va ahí (solo para el wireframe)
+const EJEMPLOS = [
+  [{ id: 'medibase', nota: t('Captura: la historia con su clip junto a la receta. Paciente ficticio.', 'Screenshot: the record with its clip next to the prescription. Fictional patient.') }, { id: 'interact2hack', forma: 'movil', nota: t('Captura de celular: lo vencido arriba.', 'Phone screenshot: overdue on top.') }, { id: 'otter-jam', nota: t('Captura de juego: barras y velocímetro.', 'Game screenshot: bars and speedometer.') }],
+  [{ id: 'otter-jam', nota: t('Video corto: las barras tiemblan con un golpe.', 'Short video: the bars shake on a hit.') }, { id: 'profesor-go', forma: 'movil', nota: t('Video de celular: el encuentro. Sin retratos de profesores hasta tener permiso.', 'Phone video: the encounter. No portraits of professors until they agree.') }, { id: 'medibase', nota: t('Video corto: una receta hecha solo con teclado.', 'Short video: a prescription made with the keyboard only.') }],
+  [{ id: 'medibase', nota: t('Captura de la app junto a un fragmento de su código.', 'App screenshot next to a piece of its code.') }, { id: 'terraquake', nota: t('Diagrama: del API a la pantalla. La interfaz es de Paula Caicedo.', 'Diagram: from the API to the screen. The interface is by Paula Caicedo.') }, { id: 'carlitos-co', nota: t('Captura del panel con datos de demostración.', 'Panel screenshot with demo data.') }],
+  [{ id: 'interact2hack', nota: t('El recorrido que aprobó el cliente, pantalla por pantalla.', 'The flow the client approved, screen by screen.') }, { id: 'medibase', nota: t('El prototipo que probé con la doctora, sin sus datos.', 'The prototype I tested with the doctor, without her data.') }, { id: 'paulas-desserts', nota: t('Los dos caminos para pedir.', 'The two ways to order.') }],
+];
+// La frase de la portada tiene que caber en el espacio angosto junto a la foto en celular
+const FRASES = [
+  t('Diseño con lógica. Programo con gusto.', 'I design with logic. I code with taste.'),
+  t('Dibujo como ingeniero. Programo como artista.', 'I draw like an engineer. I code like an artist.'),
+  t('Código con buen ojo.', 'Code with a good eye.'),
+  t('Del trazo al código.', 'From sketch to code.'),
+  t('Bridging code and design.', 'Bridging code and design.'),
+];
+const proy = (id) => proyectos.find((p) => p.id === id);
+const PALETAS = {
+  agua: { n: 'Azul a verde agua', oscuro: ['#968CFF', '#5C9EFF', '#05AEDC', '#07B89E'], claro: ['#795FFE', '#0979FE', '#098DB2', '#039580'] },
+  coral: { n: 'Morado a coral', oscuro: ['#B17EFF', '#FF3CD7', '#FF5D87', '#FF6745'], claro: ['#9C44FF', '#D803B5', '#EA0164', '#E43500'] },
+  frambuesa: { n: 'Frambuesa a naranja', oscuro: ['#FF4FB2', '#FF5F79', '#FE6837', '#FF9327'], claro: ['#E10195', '#EC0053', '#DB4501', '#C46000'] },
+  bases: { n: 'Tus colores base', oscuro: ['#5C9EFF', '#B77BFF', '#FF5D87', '#07B89E'], claro: ['#0979FE', '#A33CFE', '#EA0164', '#039580'] },
+};
+const LETRAS = [
+  { n: 'Unbounded', f: 'Unbounded', p: 500, k: .95, esp: '-.05em', lee: 'Hanken Grotesk', d: 'Peso 500, con Hanken Grotesk para leer. La primera opción de la lámina anterior.' },
+  { n: 'Syne media', f: 'Syne', p: 730, k: 1, d: 'Peso 730. Un 22 % más angosta que la que viste.' },
+  { n: 'Syne angosta', f: 'Syne', p: 700, k: 1.1, d: 'Peso 700. Un 32 % más angosta y más ligera.' },
+  { n: 'Familjen Grotesk', f: 'Familjen Grotesk', p: 700, k: 1.2, d: 'Otra familia, un 46 % más angosta. Comparte los cortes planos.' },
+  { n: 'Syne ancha', f: 'Syne', p: 800, k: .8, d: 'Peso 800. La que viste, como referencia.' },
+];
+const prueba = (parent !== window && parent.prueba) || { l: 2, p: 'agua', f: 'a', fr: 0 };
+window.prueba = prueba;
+// cabeza, izq y aire: la cabeza, el borde izquierdo del cuerpo y el de la foto a la altura de la frase, como fracción del ancho de la foto
+const FOTOS = {
+  a: { n: t('Traje, mano en los lentes', 'Suit, hand on sunglasses'), w: 862, h: 1500, cabeza: .46, izq: .17, aire: .13, alto: .845, alt: t('Emilio Puga, de traje, se acomoda los lentes de sol y sonríe', 'Emilio Puga, in a suit, adjusts his sunglasses and smiles') },
+  b: { n: t('Traje, manos en los bolsillos', 'Suit, hands in pockets'), w: 747, h: 1500, cabeza: .38, izq: .02, aire: .13, alto: .845, alt: t('Emilio Puga, de traje y lentes de sol, sonríe', 'Emilio Puga, in a suit and sunglasses, smiles') },
+  c: { n: t('Camiseta roja', 'Red T-shirt'), w: 405, h: 555, cabeza: .45, izq: 0, aire: .2, alto: .77, alt: t('Emilio Puga, de camiseta roja y lentes blancos, sonríe', 'Emilio Puga, in a red T-shirt and white sunglasses, smiles') },
+};
+// Sobre mí muestra una foto distinta a la de la portada
+const RETRATOS = { a: { src: 'img/retrato-color-2.webp', alt: FOTOS.b.alt }, b: { src: 'img/retrato-color.webp', alt: FOTOS.a.alt } };
+const retrato = () => RETRATOS[prueba.f === 'a' ? 'a' : 'b'];
+
+/* ---------- Íconos de un solo trazo: entran y salen por la misma línea base (y = 0) ---------- */
+const ICONOS = {
+  0: { w: 64, d: 'H0 V-84 Q0 -90 6 -90 H20 V-97 Q20 -101 24 -101 H40 Q44 -101 44 -97 V-83 H20 V-90 H58 Q64 -90 64 -84 V0', det: ['M14 -62H50', 'M14 -44H50', 'M14 -26H36'], c: 'escribe' },
+  1: { w: 124, d: 'H0 A62 62 0 0 1 124 0 H0 H124', det: ['M62 -48V-42', 'M24 -24L29 -21', 'M100 -24L95 -21'], aguja: [62, 36], c: '' },
+  2: { w: 88, d: 'H0 Q14 0 14 -14 V-28 Q14 -40 28 -40 Q14 -40 14 -28 V-14 Q14 0 0 0 Q14 0 14 14 V28 Q14 40 28 40 Q14 40 14 28 V14 Q14 0 0 0 H88 Q74 0 74 -14 V-28 Q74 -40 60 -40 Q74 -40 74 -28 V-14 Q74 0 88 0 Q74 0 74 14 V28 Q74 40 60 40 Q74 40 74 28 V14 Q74 0 88 0', det: ['M32 -18H56', 'M32 18H48'], c: 'escribe' },
+  3: { w: 92, d: 'H16 V-16 H8 Q0 -16 0 -24 V-70 Q0 -78 8 -78 H84 Q92 -78 92 -70 V-24 Q92 -16 84 -16 H34 L16 0 H92', det: ['M26 -47H26.1', 'M46 -47H46.1', 'M66 -47H66.1'], c: 'salta' },
+  todas: { w: 76, d: 'H0 V-68 Q0 -76 8 -76 H68 Q76 -76 76 -68 V0 H0 H76', det: ['M38 -76V0', 'M0 -38H76'], c: 'escribe' },
+  apps: { w: 56, d: 'H0 V-88 Q0 -96 8 -96 H48 Q56 -96 56 -88 V0 H0 H56', det: ['M20 -82H36', 'M24 -14H32'], c: 'escribe' },
+  web: { w: 104, d: 'H0 V-70 Q0 -78 8 -78 H96 Q104 -78 104 -70 V0 H0 H104', det: ['M0 -54H104', 'M14 -66H14.1', 'M30 -66H30.1'], c: 'escribe' },
+  juegos: { w: 112, d: 'H8 Q-2 -4 2 -22 L10 -50 Q14 -64 30 -64 H82 Q98 -64 102 -50 L110 -22 Q114 -4 104 0 Q96 2 88 -8 L80 -18 H32 L24 -8 Q16 2 8 0 H112', det: ['M26 -42H46', 'M36 -52V-32', 'M74 -36H74.1', 'M88 -48H88.1'], c: 'salta' },
+  lentes: { w: 140, d: 'H0 V16 Q0 34 18 34 H40 Q58 34 60 16 L62 0 H0 H62 Q70 -9 78 0 L80 16 Q82 34 100 34 H122 Q140 34 140 16 V0 H78 H140', det: ['M14 18L26 8', 'M94 18L106 8'], c: 'escribe' },
+  camara: { w: 110, d: 'H0 V-62 Q0 -70 8 -70 H30 L38 -84 H72 L80 -70 H102 Q110 -70 110 -62 V0 H0 H110', det: ['M35 -35A20 20 0 0 1 75 -35A20 20 0 0 1 35 -35'], c: 'escribe' },
+  audifonos: { w: 96, d: 'H0 H17 V-36 H0 V0 V-40 A48 48 0 0 1 96 -40 V-36 H79 V0 H96 V-36 V0', det: [], c: '' },
+  enviado: { w: 92, d: 'H16 V-16 H8 Q0 -16 0 -24 V-70 Q0 -78 8 -78 H84 Q92 -78 92 -70 V-24 Q92 -16 84 -16 H34 L16 0 H92', det: ['M30 -48L42 -36L63 -60'], c: 'escribe' },
+};
+const poner = (d, x, y, s) => d.replace(/([MLHVQA])([^MLHVQA]*)/g, (_, c, a) => {
+  const n = (a.match(/-?[\d.]+/g) || []).map(Number), r = (v) => +v.toFixed(2);
+  if (c === 'H') return `H${r(x + n[0] * s)}`;
+  if (c === 'V') return `V${r(y + n[0] * s)}`;
+  if (c === 'A') return `A${r(n[0] * s)} ${r(n[1] * s)} ${n[2]} ${n[3]} ${n[4]} ${r(x + n[5] * s)} ${r(y + n[6] * s)}`;
+  return c + n.map((v, i) => r(i % 2 ? y + v * s : x + v * s)).join(' ');
+});
+const detalles = (k, x, y, s) => { const i = ICONOS[k]; return i.det.map((d, n) => `<path class="det ${i.c}" pathLength="1" style="--n:${n}" d="${poner(d, x, y, s)}"/>`).join('') + (i.aguja ? `<path class="aguja" style="transform-origin:${x + i.aguja[0] * s}px ${y}px" d="M${x + i.aguja[0] * s} ${y}V${y - i.aguja[1] * s}"/>` : ''); };
+const col = (i) => `--c:var(--c${i + 1})`;
+
+const chico = matchMedia('(max-width: 1000px)');
+const recta = (x0, x1, y) => `M${x0} ${y}H${x1}`;
+
+/* ---------- Líneas sueltas: secciones, lista, formulario, estados ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+const lienzo = (n) => { let s = n.querySelector(':scope > .red'); if (!s) { s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'red'); s.setAttribute('aria-hidden', 'true'); n.append(s); } return s; };
+const visto = new IntersectionObserver((es) => es.forEach((x) => { if (!x.isIntersecting) return; visto.unobserve(x.target); x.target.dataset.visto = '1'; linea(x.target, true); }), { threshold: .35 });
+const linea = (n, anim = false) => {
+  const s = lienzo(n), W = n.clientWidth, H = n.clientHeight, y = H - 3, tipo = n.dataset.linea, c = n.dataset.c;
+  if (!W) return;
+  const dib = (d, i = 0, extra = '') => `<path class="${anim ? 'dib' : ''}" pathLength="1" style="${extra};--t:${i * .14}s" d="${d}"/>`;
+  if (tipo === 'matriz') {
+    // La línea del proyecto dibuja solo los íconos de las habilidades que usó
+    const an = chico.matches ? W / 4 : parseFloat(getComputedStyle(n).getPropertyValue('--c-px')) || (W * .5) / 4, cx = chico.matches ? 0 : W - an * 4, k = chico.matches ? .46 : .56, yy = y - (chico.matches ? 24 : 0);
+    s.innerHTML = dib(recta(0, cx, yy)) + HAB.map((_, i) => { const x = cx + an * i; return PRUEBAS[i][n.dataset.id] ? dib(`M${x} ${yy}${poner(ICONOS[i].d, x + 8, yy, k)}H${x + an}`, i + 1, col(i)) + `<g style="${col(i)}">${detalles(i, x + 8, yy, k)}</g>` : dib(`M${x} ${yy}H${x + an}`, i + 1); }).join('');
+  } else if (tipo === 'icono') {
+    const ic = ICONOS[n.dataset.icono], k = +n.dataset.k || .72, w = ic.w * k, izq = n.dataset.lado === 'izq', x = izq ? 0 : W - w - 26, yy = n.dataset.y ? H - +n.dataset.y : y, cierre = n.dataset.suelto !== undefined;
+    const colorea = c !== undefined ? col(+c) : '--c:var(--texto)';
+    s.innerHTML = `<g style="${colorea}">${dib(`M0 ${yy}${izq ? '' : `H${x}`}`)}${dib(`M${x} ${yy}${poner(ic.d, x, yy, k)}${cierre ? `h22q14 0 17 13` : `H${W}`}`, 2)}${detalles(n.dataset.icono, x, yy, k)}${cierre ? `<circle class="toma" cx="${x + w + 41}" cy="${yy + 20}" r="6.5"/>` : ''}</g>`;
+    if (anim) { s.firstElementChild.classList.add('anima'); }
+  } else if (tipo === 'tramo') {
+    const on = elegido(n), ic = ICONOS[n.dataset.icono], x = n.firstElementChild.offsetWidth + (chico.matches ? 10 : 14), yy = H - 19;
+    // El ícono se achica hasta caber junto al nombre; si ni así cabe, queda solo la línea
+    const k = (chico.matches ? [.3, .24] : [.4, .32, .26]).find((q) => x + ic.w * q + 4 < W), cabe = !!k;
+    s.innerHTML = `<g style="${on ? col(+c) : ''}" class="${on && anim ? 'anima' : ''}">${dib(on && cabe ? `M0 ${yy}H${x}${poner(ic.d, x, yy, k)}H${W}` : recta(0, W, yy))}${on && cabe ? detalles(n.dataset.icono, x, yy, k) : ''}</g>`;
+  } else if (tipo === 'campo') {
+    const malo = n.querySelector('[aria-invalid]');
+    s.innerHTML = dib(malo ? `M0 ${y}H${W - 74}l8 -11l12 22l12 -22l12 22l8 -11H${W}` : recta(0, W, y));
+  } else if (tipo === 'corte') {
+    const m = 120, yy = H - 28; s.innerHTML = `<g style="--c:var(--texto)">${dib(`M0 ${yy}H${m - 34}q20 0 24 16`)}<circle class="toma" cx="${m - 9}" cy="${yy + 23}" r="6.5"/>${dib(`M${W} ${yy}H${m + 40}q-20 0 -24 -16`)}<circle class="toma" cx="${m + 15}" cy="${yy - 23}" r="6.5"/></g>`;
+  } else { s.innerHTML = dib(recta(0, W, y), 0, c !== undefined ? col(+c) : ''); }
+};
+const mide = new ResizeObserver((es) => es.forEach(({ target: n }) => { if (!n.isConnected) return mide.unobserve(n); if (n.classList.contains('hero')) trazar(); else if (n.dataset.visto) linea(n); }));
+const decorar = () => {
+  document.querySelectorAll('.formulario .campo').forEach((n) => { const i = n.querySelector('input, textarea'); if (!i || i.parentNode.classList.contains('caja')) return; const c = document.createElement('div'); c.className = 'caja'; c.dataset.linea = 'campo'; i.before(c); c.append(i); });
+  document.querySelectorAll('.mensaje').forEach((n) => { if (n.querySelector('.ico')) return; n.insertAdjacentHTML('afterbegin', n.classList.contains('ok') ? '<div class="ico" data-linea="icono" data-icono="enviado" data-c="3" data-k="1"></div>' : '<div class="ico" data-linea="corte"></div>'); });
+  document.querySelectorAll('.formulario [type=submit]').forEach((b) => { const s = b.nextElementSibling; if (b.disabled && !s) b.insertAdjacentHTML('afterend', '<div class="envio" aria-hidden="true"><svg class="red"><path d="M0 20H2000"/></svg></div>'); else if (!b.disabled) s?.remove(); });
+  document.querySelectorAll('[data-linea]').forEach((n) => { if (n.dataset.lista) return; n.dataset.lista = '1'; visto.observe(n); mide.observe(n); });
+};
+new MutationObserver((ms) => { decorar(); ms.forEach((m) => { if (m.attributeName === 'aria-invalid') { const c = m.target.closest('.caja'); if (c?.dataset.visto) linea(c, true); } }); }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-invalid', 'disabled'] });
+
+/* ---------- Portada ---------- */
+// ?sinfondo deja la portada limpia para probar otros fondos en labs/fondos
+const sinFondo = new URLSearchParams(location.search).has('sinfondo'); document.documentElement.classList.toggle('sin-fondo', sinFondo);
+const rejilla = sinFondo ? null : crearRejilla({ paso: 24, luz: .3 }), cuerdas = crearCuerdas();
+// La corriente se mueve sola: tiene que poder detenerse (WCAG 2.2.2). La elección se recuerda entre visitas
+let enPausa = false; try { enPausa = localStorage.getItem('corriente') === 'pausa'; } catch { /* sin almacenamiento: empieza en marcha */ }
+rejilla?.pausar(enPausa);
+const botonPausa = () => `<button type="button" class="pausa" id="b-pausa" aria-label="${enPausa ? L(t('Reanudar la animación del fondo', 'Resume background animation')) : L(t('Pausar la animación del fondo', 'Pause background animation'))}"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="${enPausa ? 'M6 3.5L16 10L6 16.5Z' : 'M6.5 4V16M13.5 4V16'}"/></svg></button>`;
+/* Dónde empieza la foto en cada altura (0 a 1), como fracción de su ancho. Se lee de su transparencia,
+   porque el brazo y el saco no empiezan en el mismo lugar */
+const bordes = {};
+const bordeDe = (im, f) => {
+  if (!im.complete || !im.naturalWidth) return null;
+  if (!(im.src in bordes)) {
+    try { const c = document.createElement('canvas'); c.width = 160; c.height = Math.round(160 * im.naturalHeight / im.naturalWidth); const x = c.getContext('2d'); x.drawImage(im, 0, 0, c.width, c.height); bordes[im.src] = x.getImageData(0, 0, c.width, c.height); } catch { bordes[im.src] = null; }
+  }
+  const b = bordes[im.src]; if (!b || f < 0 || f >= 1) return null;
+  const y = Math.floor(f * b.height); for (let x = 0; x < b.width; x++) if (b.data[(y * b.width + x) * 4 + 3] > 128) return x / b.width;
+  return null;
+};
+let dibujada = false;
+const svgCV = '<svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M10 2V13L5.500 8.500M10 13L14.500 8.500"/><path pathLength="1" d="M3 13V17H17V13"/></svg>';
+const svgMsg = '<svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="M5 18V14H3.500Q2 14 2 12.500V4.500Q2 3 3.500 3H16.500Q18 3 18 4.500V12.500Q18 14 16.500 14H9.500Z"/></svg>';
+const cab = () => `<header class="cab w"><a class="marca" href="#/">Emilio P.</a><nav aria-label="${e.lang === 'es' ? 'Principal' : 'Main'}">${[['habilidades', 0], ['proyectos', 1], ['sobre', 2], ['contacto', 3]].map(([r, c]) => `<a class="enl" style="${col(c)}" href="#/${r}">${r === 'habilidades' ? L(t('Habilidades', 'Skills')) : T(r === 'contacto' ? 'escribeme' : r)}</a>`).join('')}</nav>${P.controles(true)}</header>`;
+const acciones = () => `<div class="acciones"><a class="boton" href="#/contacto">${svgMsg}${T('escribeme')}</a><button type="button" class="boton secundario" data-accion="cv">${svgCV}${T('cv')}</button>${rejilla ? botonPausa() : ''}</div>`;
+const filas = () => P.visibles().map((p) => `<li><a class="fila" data-linea="matriz" data-id="${p.id}" href="#/proyecto/${p.id}"><span><strong class="d">${p.nombre}</strong><span class="p">${T('para')} ${L(p.para)}</span></span><span class="sr">${HAB.filter((_, i) => PRUEBAS[i][p.id]).map(L).join(', ')}</span></a></li>`).join('');
+const titulo = (clave, icono, c) => `<div class="tit" data-linea="icono" data-icono="${icono}" data-c="${c}" data-y="22" style="padding-bottom:44px"><h2 class="d">${T(clave)}</h2></div>`;
+
+const persona = () => { const f = FOTOS[prueba.f]; return `<img class="persona" src="img/persona-${prueba.f}.webp" width="${f.w}" height="${f.h}" alt="${L(f.alt)}">`; };
+/* ---------- Selector ---------- */
+// Mismo aspecto, distinto papel: en Mis habilidades son pestañas (aria-selected); en Proyectos, filtros (aria-pressed)
+const tramo = (texto, i, icono, atributos) => `<button type="button" class="tramo d" data-linea="tramo" data-c="${i}" data-icono="${icono}" ${atributos}><span>${texto}</span></button>`;
+const estadoDe = (n) => (n.hasAttribute('aria-selected') ? 'aria-selected' : 'aria-pressed');
+const elegido = (n) => n.getAttribute(estadoDe(n)) === 'true';
+const marcar = (grupo, i) => [...grupo.children].forEach((n, q) => { const on = q === i, antes = elegido(n); n.setAttribute(estadoDe(n), on); if (on !== antes) linea(n, on); });
+const RAMAS = ['todas', 'apps', 'web', 'juegos'];
+
+/* ---------- Mis habilidades ---------- */
+// La pestaña vive en la dirección (#/habilidades/codigo): se puede compartir y sobrevive al cambio de idioma
+const FILA = 4; let abierta = false;
+const elegida = () => Math.max(0, RUTAS.indexOf((location.hash.match(/^#\/habilidades\/([\w-]+)/) || [])[1]));
+let habilidad = elegida();
+const pieza = ({ id, forma = '', nota }) => `<figure class="pieza ${forma}"><div class="hueco">${L(nota)}</div><figcaption>${proy(id).nombre}</figcaption></figure>`;
+const tarjetas = (i) => Object.keys(PRUEBAS[i]).map((id, n) => `<li class="tarjeta" ${n >= FILA && !abierta ? 'hidden' : ''}><a href="#/proyecto/${id}"><span class="hueco"></span><strong class="d">${proy(id).nombre}</strong><p>${L(PRUEBAS[i][id])}</p></a></li>`).join('');
+const panel = (i) => { const total = Object.keys(PRUEBAS[i]).length; return `<div class="mosaico">${EJEMPLOS[i].map(pieza).join('')}</div><div class="lado"><p class="texto">${L(PARRAFOS[i])}</p></div>
+  <div class="pruebas"><h3>${L(t('Dónde la usé', 'Where I used it'))}</h3><ul class="tarjetas" id="tarjetas">${tarjetas(i)}</ul>${total > FILA ? `<button type="button" class="boton secundario" id="ver-mas" aria-expanded="${abierta}" aria-controls="tarjetas">${abierta ? L(t('Ver menos', 'Show fewer')) : L(t(`Ver los ${total} proyectos`, `See all ${total} projects`))}</button>` : ''}</div>`; };
+const habilidades = () => `<section class="sec w" id="s-habilidades"><h2 class="d" id="h-hab">${L(t('Mis habilidades', 'My skills'))}</h2>
+  <div class="selector" role="tablist" aria-labelledby="h-hab">${HAB.map((x, i) => tramo(L(x), i, i, `role="tab" id="tab-${i}" aria-selected="${i === habilidad}" aria-controls="panel" tabindex="${i === habilidad ? 0 : -1}"`)).join('')}</div>
+  <div class="panel" role="tabpanel" id="panel" aria-labelledby="tab-${habilidad}">${panel(habilidad)}</div></section>`;
+const elegir = (i) => {
+  if (i === habilidad) return; habilidad = i; abierta = false; history.replaceState(null, '', `#/habilidades/${RUTAS[i]}`);
+  const g = document.querySelector('#producto [role=tablist]'); marcar(g, i); [...g.children].forEach((n, q) => { n.tabIndex = q === i ? 0 : -1; });
+  const p = document.getElementById('panel'); p.setAttribute('aria-labelledby', `tab-${i}`); p.innerHTML = panel(i);
+};
+
+const inicio = () => { if (/^#\/habilidades\//.test(location.hash) && elegida() !== habilidad) { habilidad = elegida(); abierta = false; } return `${cab()}
+  <section class="hero"><div class="rejilla w"><h1 class="d"><span>Emilio</span> <span>Puga</span></h1><p class="lema">${L(FRASES[prueba.fr])}</p>${persona()}<div class="pie">${acciones()}</div><ul class="ramas" aria-label="${e.lang === 'es' ? 'Habilidades' : 'Skills'}">${HAB.map((x, i) => `<li class="rama d" data-i="${i}"><a href="#/habilidades/${RUTAS[i]}">${L(x)}</a></li>`).join('')}</ul></div><svg class="red" aria-hidden="true"></svg></section>
+  ${habilidades()}
+  <section class="sec w" id="s-proyectos"><h2 class="d">${T('proyectos')}</h2><div class="selector" role="group" aria-label="${T('rama')}">${RAMAS.map((r, i) => tramo(T(r), i, r, `data-filtro="${r}" aria-pressed="${e.rama === r}"`)).join('')}</div>
+    <div class="lista"><div class="columnas" aria-hidden="true"><span></span>${HAB.map((h) => `<p>${L(h)}</p>`).join('')}</div><ul>${filas()}</ul></div></section>
+  <section class="sec w" id="s-sobre">${titulo('sobre', 'lentes', 1)}<div class="sobre"><img id="retrato" src="${retrato().src}" width="1070" height="1338" alt="${L(retrato().alt)}"><div><p class="bio">${T('bio1')}</p><p>${T('bio2')}</p>
+    <div class="hobbies">${[['foto', 'fotoVacio', 'camara', 0], ['dj', 'djVacio', 'audifonos', 2]].map(([a, b, ic, c]) => `<div><div class="ico" data-linea="icono" data-icono="${ic}" data-c="${c}" data-lado="izq" data-suelto data-y="28" data-k=".8"></div><h3>${T(a)}</h3><p>${T(b)}</p></div>`).join('')}</div></div></div></section>
+  <section class="sec w" id="s-contacto">${titulo('contactoT', 3, 3)}<div class="contacto"><p class="sub">${T('contactoS')}</p><div data-contacto>${P.formulario()}</div></div></section>`; };
+
+/* Los cables salen juntos de la izquierda, pasan detrás de la foto y se abren hasta su rama.
+   Todo se mide del DOM: el nombre fija dónde va la cabeza, y los textos fijan la altura de cada rama */
+const trazar = (modo) => {
+  const h = document.querySelector('#producto .hero'); if (!h) return;
+  const s = h.querySelector(':scope > .red'), R = h.getBoundingClientRect(), rel = (n) => { const b = n.getBoundingClientRect(); return { x: b.left - R.left, y: b.top - R.top, w: b.width, h: b.height, r: b.right - R.left, b: b.bottom - R.top }; };
+  const m = chico.matches, k = m ? .56 : Math.min(.68, R.width / 1900), rs = [...h.querySelectorAll('.rama')], F = FOTOS[prueba.f], todo = modo === 'todo';
+  const caja = rel(h.querySelector('.rejilla')), mg = parseFloat(getComputedStyle(h.querySelector('.rejilla')).paddingLeft), der = caja.r - mg;
+  // Nombre: en celular llena el ancho; en escritorio no llega a las ramas
+  const h1 = h.querySelector('h1'), im = h.querySelector('.persona'), ramas = h.querySelector('.ramas');
+  h.style.setProperty('--an', 1);
+  const cabe = (m ? der : rel(ramas).x - 34) - caja.x - mg, an = cabe / rel(h1).w; h.style.setProperty('--an', (m ? an : Math.min(1, an)).toFixed(3));
+  // La foto se apoya en una línea neutra, y la cabeza va en el espacio entre las dos palabras
+  // (o un poco a la derecha, si el cuerpo taparía los botones). La cabeza tapa solo el pie de las letras
+  const fs = parseFloat(getComputedStyle(h1).fontSize), alto = m ? Math.min(R.width * 1.04, 520) * F.alto / .845 : Math.min(F.alto * caja.h, caja.b - rel(h1).b + fs * .36, (rel(ramas).x - 70 - caja.x - mg - 206) / (1 - F.izq) * F.h / F.w);
+  h.style.setProperty('--alto', `${alto}px`);
+  const [w1, w2] = [...h1.children].map(rel), centro = (w1.r + w2.x) / 2, ancho = im.offsetHeight * F.w / F.h, izq = Math.max(centro - F.cabeza * ancho, m ? 0 : caja.x + mg + 206 - F.izq * ancho);
+  im.style.left = `${izq - caja.x - (m ? mg : 0)}px`;
+  h.style.setProperty('--pie', `${Math.max(190, izq + F.izq * ancho - caja.x - mg - 18)}px`);
+  // La frase va bajo el nombre, en el espacio libre a la izquierda de la foto
+  h.style.setProperty('--lema-y', `${rel(h1).b - caja.y + (m ? 14 : 34)}px`); h.style.setProperty('--lema-x', `${izq + F.aire * ancho - caja.x - mg - (m ? 10 : 24)}px`);
+  // Los cuatro nombres comparten tamaño: el mayor que no toca ningún ícono
+  const carril = (i) => R.width - 12 - (3 - i) * 9, eje = (m ? carril(0) - 22 : der - 34) - 62 * k;
+  h.style.setProperty('--ajuste', 1);
+  h.style.setProperty('--ajuste', Math.min(1, ...rs.map((n, i) => { const l = rel(n.firstElementChild); return (eje - ICONOS[i].w * k / 2 - 14 - l.x) / l.w; })).toFixed(3));
+  const D = (d, t0, dur) => `<path class="${todo ? 'dib' : ''}" pathLength="1" style="--t:${t0}s;--dur:${dur}s" d="${d}"/>`;
+  const p = rel(im), techo = Math.min(rel(h.querySelector('.pie')).y - 32, caja.h * .8), xr = m ? 0 : Math.max(izq + ancho * .8, R.width * .42), geo = rs.map((n, i) => {
+    const y = rel(n).b - 3, w = ICONOS[i].w * k, x = eje - w / 2;
+    // En celular la raíz va al revés: así los cables dan la vuelta sin cruzarse
+    return { y, w, x, x0: m ? mg + 8 : rel(n).x, yr: m ? p.y + p.h * .5 + (3 - i) * 21 : techo - (3 - i) * 41, X: carril(i) };
+  });
+  const suelo = m ? [mg, R.width - 62, p.b - 1] : [0, R.width, caja.b - 2];
+  s.innerHTML = geo.map(({ y, w, x, x0, yr, X }, i) => {
+    const t0 = i * .12, q = 22, c = (x0 - xr) * .52, ic = ICONOS[i];
+    const tramos = m
+      ? D(recta(-10, X - q, yr), t0, .5) + D(`M${X - q} ${yr}Q${X} ${yr} ${X} ${yr + q}V${y - q}Q${X} ${y} ${X - q} ${y}H${x + w}`, t0 + .35, .7) + D(recta(x0, x, y), t0 + 1.35, .4) + D(`M${x} ${y}${poner(ic.d, x, y, k)}`, t0 + .95, .6)
+      : D(recta(-10, xr, yr), t0, .5) + D(`M${xr} ${yr}C${xr + c} ${yr} ${x0 - c} ${y} ${x0} ${y}`, t0 + .35, .55) + D(recta(x0, x, y), t0 + .75, .4) + D(`M${x} ${y}${poner(ic.d, x, y, k)}H${der - 8}`, t0 + 1.05, .6);
+    return `<g data-g="${i}" style="${col(i)}">${tramos}${detalles(i, x, y, k)}<circle class="toma ${todo ? 'entra' : ''}" style="--t:${t0 + 1.6}s" cx="${m ? x0 : der - 8}" cy="${y}" r="${m ? 7 : 8}"/></g>`;
+  }).join('') + D(recta(...suelo), 0, .9);
+  const gs = [...s.querySelectorAll('g[data-g]')];
+  if (todo) gs.forEach((g) => g.classList.add('anima'));
+  // En celular el cable llega a la rama por la derecha: esos dos tramos se recorren al revés
+  rejilla?.medir(gs.map(({ children: n }, i) => ({ tramos: (m ? [[0], [1], [3, 1], [2, 1]] : [[0], [1], [2], [3]]).map(([j, rev]) => ({ p: n[j], rev })), fin: [m ? geo[i].x0 : der - 8, geo[i].y] })));
+  const tensar = () => { const q = rel(im); cuerdas.poner(h, gs.map((g, i) => {
+    const { yr, X } = geo[i], fin = m ? X - 22 : xr, borde = q.x + (bordeDe(im, (yr - q.y) / q.h) ?? F.izq) * q.w, x1 = Math.min(fin, borde + 26), n = g.children[0];
+    return { y: yr, borde, x1, alcance: m ? 10 : 20, pinta: (x, d) => n.setAttribute('d', d ? `M-10 ${yr}Q${x.toFixed(1)} ${(yr + 2 * d).toFixed(1)} ${x1.toFixed(1)} ${yr}H${fin}` : recta(-10, fin, yr)) };
+  })); };
+  tensar(); if (!im.complete) im.addEventListener('load', () => s.contains(gs[0]) && tensar(), { once: true });
+};
+const animar = (i) => { const g = document.querySelector(`#producto .hero [data-g="${i}"]`); if (!g) return; g.classList.remove('anima'); void g.getBoundingClientRect(); g.classList.add('anima'); };
+
+/* ---------- Caso ---------- */
+const hueco = (p) => `<div class="figuras ${p.forma}" role="img" aria-label="${e.lang === 'es' ? 'Espacio para las imágenes de' : 'Space for images of'} ${p.nombre}">${'<span class="hueco"></span>'.repeat(p.forma === 'movil' ? 3 : 1)}</div>`;
+const casoDe = (p) => { const s = P.siguiente(p); return `${cab()}<article class="caso w"><a class="enl" href="#/proyectos">${T('volver')}</a><h1 class="d" tabindex="-1">${p.nombre}</h1><p class="para">${T('para')} ${L(p.para)}.</p>
+  <ul class="usadas">${HAB.map((x, i) => (PRUEBAS[i][p.id] ? `<li class="usada" data-linea="icono" data-icono="${i}" data-c="${i}" data-k=".66"><span class="d">${L(x)}</span><span class="pr">${L(PRUEBAS[i][p.id])}</span></li>` : '')).join('')}</ul>
+  ${hueco(p)}
+  <div class="cuerpo">${P.ficha(p)}<div><section><h2>${T('problema')}</h2><p>${L(p.problema)}</p></section><section><h2>${T('hice')}</h2><p>${L(p.hice)}</p></section><section><h2>${T('decisiones')}</h2><ul class="decisiones">${p.decisiones.map((d) => `<li><h3>${L(d.t)}</h3><p>${L(d.d)}</p></li>`).join('')}</ul></section></div></div>
+  <a class="siguiente" data-linea="simple" data-c="${proyectos.indexOf(s) % 4}" href="#/proyecto/${s.id}"><span style="display:block"><span>${T('siguiente')}</span><strong class="d">${s.nombre}</strong></span></a></article>`; };
+
+/* ---------- Letra, color y arranque ---------- */
+const vestir = () => { const l = LETRAS[prueba.l]; document.querySelectorAll('.product').forEach((n) => { n.style.setProperty('--display', `'Lab ${l.f}'`); n.style.setProperty('--peso', l.p); n.style.setProperty('--k', l.k); n.style.setProperty('--esp', l.esp || '-.035em'); n.style.setProperty('--lectura', `'Lab ${l.lee || 'Familjen Grotesk'}'`); PALETAS[prueba.p][e.tema].forEach((c, i) => n.style.setProperty(`--c${i + 1}`, c)); }); };
+const despues = (p) => { vestir(); decorar(); if (p) { dibujada = false; return; } const h = document.querySelector('#producto .hero'); mide.observe(h); rejilla?.montar(h); const primera = !dibujada; dibujada = true; if (primera) document.fonts.load(`${LETRAS[prueba.l].p} 40px 'Lab ${LETRAS[prueba.l].f}'`).then(() => trazar('todo')); else trazar(); barra(); };
+const barra = () => { const n = document.getElementById('probar'); if (!n) return; const b = (k, v, on, x, a = '') => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${on}" ${a}>${x}</button>`; const f = document.activeElement?.dataset;
+  const { k, v } = f || {}, abierto = n.querySelector('details')?.open; n.innerHTML = `<div role="group" aria-label="Frase de la portada">${FRASES.map((x, i) => b('fr', i, prueba.fr === i, L(x))).join('')}</div><details ${abierto ? 'open' : ''}><summary>Lo que ya elegiste: letra, paleta, fondo y foto</summary><div>${LETRAS.map((l, i) => b('l', i, prueba.l === i, `<span style="font-family:'Lab ${l.f}';font-weight:${l.p}">${l.n}</span>`)).join('')}</div><div>${Object.entries(PALETAS).map(([q, p]) => b('p', q, prueba.p === q, p[e.tema].map((c) => `<i style="background:${c}"></i>`).join(''), `aria-label="${p.n}" title="${p.n}"`)).join('')}</div><div>${b('tema', 'oscuro', e.tema === 'oscuro', 'Negro')}${b('tema', 'claro', e.tema === 'claro', 'Blanco')}</div><div>${Object.entries(FOTOS).map(([q, f]) => b('f', q, prueba.f === q, `<img src="img/persona-${q}-cara.webp" width="40" height="40" alt="">`, `aria-label="Foto: ${f.n.es}" title="${f.n.es}"`)).join('')}</div></details>`;
+  if (k) n.querySelector(`[data-k="${k}"][data-v="${v}"]`)?.focus({ preventScroll: true }); };
+const ponerFoto = () => { const im = document.querySelector('#producto .persona'), r = document.getElementById('retrato'); if (im) im.outerHTML = persona(); if (r) { r.src = retrato().src; r.alt = L(retrato().alt); } };
+window.cambiar = (k, v) => { if (k === 'tema') { e.tema = v; repintar(); } else prueba[k] = k === 'l' || k === 'fr' ? +v : v; if (k === 'f') ponerFoto();
+  const lema = document.querySelector('#producto .lema'); if (k === 'fr' && lema) lema.textContent = L(FRASES[prueba.fr]);
+  vestir(); barra(); document.fonts.load(`${LETRAS[prueba.l].p} 40px 'Lab ${LETRAS[prueba.l].f}'`).then(() => { trazar(); document.querySelectorAll('[data-visto]').forEach((n) => linea(n)); }); };
+document.addEventListener('click', (ev) => {
+  const pb = ev.target.closest('#probar [data-k]');
+  if (pb) { cambiar(pb.dataset.k, pb.dataset.v); document.querySelectorAll('iframe').forEach((f) => f.contentWindow.cambiar?.(pb.dataset.k, pb.dataset.v)); return; }
+  if (ev.target.closest('#b-pausa')) {
+    enPausa = !enPausa; rejilla.pausar(enPausa); try { localStorage.setItem('corriente', enPausa ? 'pausa' : 'marcha'); } catch { /* la pausa vale solo para esta visita */ }
+    const b = document.getElementById('b-pausa'); b.outerHTML = botonPausa(); document.getElementById('b-pausa').focus({ preventScroll: true }); return;
+  }
+  const tb = ev.target.closest('#producto [role=tab]'); if (tb) { elegir(+tb.dataset.c); return; }
+  if (ev.target.closest('#ver-mas')) {
+    abierta = !abierta; const pn = document.getElementById('panel'); pn.innerHTML = panel(habilidad);
+    // Al abrir, el foco pasa al primer proyecto nuevo; al cerrar, se queda en el botón
+    (abierta ? pn.querySelectorAll('.tarjeta a')[FILA] : pn.querySelector('#ver-mas')).focus({ preventScroll: abierta }); return;
+  }
+  // Un enlace a la sección donde ya estás no cambia la dirección: hay que llevar la página a mano
+  const en = ev.target.closest('#producto a[href^="#/"]'); if (en && en.getAttribute('href') === location.hash) { ev.preventDefault(); repintar('ruta'); bajoBarra(); return; }
+  const fl = ev.target.closest('[data-filtro]'); if (fl) { e.rama = fl.dataset.filtro; marcar(fl.parentNode, RAMAS.indexOf(e.rama)); document.querySelector('#producto .lista ul').innerHTML = filas(); }
+});
+document.addEventListener('keydown', (ev) => {
+  const tb = ev.target.closest?.('#producto [role=tab]'); if (!tb) return;
+  const i = +tb.dataset.c, a = { ArrowRight: (i + 1) % 4, ArrowLeft: (i + 3) % 4, Home: 0, End: 3 }[ev.key];
+  if (a !== undefined) { ev.preventDefault(); elegir(a); document.getElementById(`tab-${a}`).focus(); }
+});
+document.addEventListener('pointerover', (ev) => { const n = ev.target.closest('.rama'); if (n && !n.contains(ev.relatedTarget)) animar(n.dataset.i); });
+chico.addEventListener('change', () => { dibujada = true; repintar(); });
+document.getElementById('letras').innerHTML = LETRAS.map((l) => `<p style="font-family:'Lab ${l.f}';font-weight:${l.p};letter-spacing:${l.esp || '-.035em'}">Emilio Puga, Interacción<small>${l.n}. ${l.d}</small></p>`).join('');
+P.iniciar({ inicio, casoDe, tema: 'oscuro', despues });
+// La barra de prueba se queda pegada arriba: al saltar a una sección, no debe tapar su título
+const pegada = document.getElementById('probar');
+const bajoBarra = () => { if (pegada.offsetHeight && !chico.matches) scrollBy({ top: -pegada.offsetHeight, behavior: 'instant' }); };
+new ResizeObserver(() => document.documentElement.style.setProperty('--barra', `${chico.matches ? 0 : pegada.offsetHeight}px`)).observe(pegada);
+// Al llegar desde una rama, el foco queda en su pestaña
+addEventListener('hashchange', () => { bajoBarra(); if (location.hash.startsWith('#/habilidades/')) document.getElementById(`tab-${habilidad}`)?.focus({ preventScroll: true }); });
+barra();
+</script>
+</body>
+</html>

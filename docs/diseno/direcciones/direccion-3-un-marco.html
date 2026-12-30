@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dirección 3 · Un marco</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.product {
+  --fondo: #000000; --texto: #ffffff; --suave: #a4a4ab; --linea: #2a2a2e; --control: #76767e; --accion: #17bebb; --sobre-accion: #000000; --error: #ff8b99; --hueco: #141416;
+  background: var(--fondo); color: var(--texto); font: 400 17px/1.5 'Host Grotesk', system-ui, sans-serif;
+}
+.product[data-tema=claro] { --fondo: #ffffff; --texto: #000000; --suave: #5d5d63; --linea: #dadade; --control: #85858c; --accion: #0e7c7b; --sobre-accion: #ffffff; --error: #b3172f; --hueco: #f1f1f3; }
+.product :focus-visible { outline: 2px solid var(--accion); outline-offset: 4px; border-radius: 6px; }
+.w { max-width: 1440px; margin: 0 auto; padding: 0 clamp(20px, 3.2vw, 48px); }
+
+.cab { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 26px; padding-block: 14px; }
+.marca { font-size: 19px; font-weight: 500; text-decoration: none; margin-right: auto; padding: 10px 0; }
+.cab nav { display: flex; gap: 24px; } .cab nav a { text-decoration: none; color: var(--suave); padding: 11px 0; } .cab nav a:hover { color: var(--texto); }
+.controles { display: flex; } .controles button { min-width: 44px; height: 44px; display: grid; place-items: center; font-weight: 500; color: var(--suave); } .controles button:hover { color: var(--texto); }
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border-radius: 99px; background: var(--texto); color: var(--fondo); font-weight: 500; text-decoration: none; transition: background .2s, color .2s; }
+.boton:hover { background: var(--accion); color: var(--sobre-accion); } .boton:disabled { background: var(--hueco); color: var(--suave); cursor: default; } .boton.secundario { background: none; color: var(--texto); box-shadow: inset 0 0 0 1px var(--control); }
+
+/* El escenario: un solo marco que toma la forma de cada producto */
+.escena { display: flex; flex-direction: column; min-height: max(700px, calc(100vh - 74px)); padding-bottom: 20px; }
+.escena h1 { font-size: 17px; font-weight: 400; color: var(--suave); }
+.nombre { font-size: clamp(52px, 10.6vw, 168px); font-weight: 300; letter-spacing: -.055em; line-height: .95; margin: 6px 0 0 -.05em; white-space: nowrap; }
+.nombre a { text-decoration: none; }
+.tabla { flex: 1; display: grid; grid-template-columns: minmax(190px, 1fr) minmax(0, 660px) minmax(170px, 1fr); gap: 32px; align-items: end; padding-block: 20px 26px; }
+.tabla .centro { display: grid; place-items: center; height: 420px; }
+.marco { --a: 420px; --b: 660px; width: min(100%, var(--b)); height: var(--a); overflow: hidden; background: var(--hueco); border-radius: 12px; outline: 1px solid var(--control); transition: width .6s cubic-bezier(.2, .8, .2, 1), height .6s cubic-bezier(.2, .8, .2, 1), border-radius .6s; }
+.marco[data-forma=escritorio] { --a: 412px; } .marco[data-forma=juego] { --a: 371px; border-radius: 4px; } .marco[data-forma=movil] { --b: 196px; border-radius: 28px; }
+.marco img { width: 100%; height: 100%; object-fit: cover; object-position: top; animation: ap .5s .12s both; } @keyframes ap { from { opacity: 0; } }
+.sin-captura { height: 100%; display: grid; place-items: center; text-align: center; padding: 18px; color: var(--suave); }
+.lado p { font-size: 20px; line-height: 1.35; text-wrap: pretty; } .lado .boton { margin-top: 20px; }
+.ficha { display: grid; gap: 12px; } .ficha dt { color: var(--suave); font-size: 15px; } .ficha dd { margin: 0; line-height: 1.35; }
+.estado { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+
+.riel { display: grid; grid-template-columns: 2fr 3fr 2fr; gap: 0 28px; }
+.riel h2 { font-size: 15px; font-weight: 400; color: var(--suave); padding-bottom: 6px; }
+.riel ul { display: flex; border-top: 1px solid var(--linea); }
+.riel li { flex: 1; } .riel button { width: 100%; min-height: 48px; padding: 10px 10px 10px 0; border-top: 2px solid transparent; margin-top: -1px; color: var(--suave); line-height: 1.25; transition: color .2s, border-color .2s; }
+.riel button:hover { color: var(--texto); } .riel [aria-pressed=true] { color: var(--texto); border-color: var(--accion); }
+
+.sec { border-top: 1px solid var(--linea); padding-block: 88px; display: grid; grid-template-columns: 1fr 1fr; gap: 36px clamp(32px, 7vw, 120px); }
+.sec h2, .caso .ancha h2 { font-size: clamp(38px, 5vw, 72px); font-weight: 300; letter-spacing: -.045em; line-height: 1; }
+.sobre img { width: 100%; max-width: 420px; aspect-ratio: 9/11; object-fit: cover; border-radius: 28px; margin-top: 32px; } .bio { font-size: clamp(20px, 1.9vw, 26px); line-height: 1.38; margin-bottom: 18px; }
+.hobbies { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; border-top: 1px solid var(--linea); padding-top: 18px; margin-top: 36px; } .hobbies h3 { font-size: 17px; font-weight: 500; } .hobbies p, .contacto p.sub { color: var(--suave); } .contacto p.sub { margin-top: 18px; max-width: 36ch; }
+.formulario { display: grid; gap: 20px; } .campo label { display: block; font-weight: 500; margin-bottom: 6px; } .campo input, .campo textarea { width: 100%; min-height: 50px; padding: 12px 16px; background: var(--fondo); border: 1px solid var(--control); border-radius: 12px; resize: vertical; }
+.campo [aria-invalid] { border: 2px solid var(--error); padding: 11px 15px; } .campo :disabled { background: var(--hueco); color: var(--suave); } .campo .error { color: var(--error); margin-top: 6px; } .formulario .boton { justify-self: start; }
+.mensaje h3 { font-size: 30px; font-weight: 300; letter-spacing: -.03em; line-height: 1.2; margin-bottom: 6px; } .mensaje .boton { margin-top: 18px; } .mensaje.fallo { border: 1px solid var(--error); border-radius: 12px; padding: 16px 18px; } .mensaje.fallo h3 { color: var(--error); font-size: 22px; font-weight: 500; letter-spacing: 0; }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 40px); background: var(--texto); color: var(--fondo); padding: 13px 22px; border-radius: 24px; z-index: 9; }
+
+.caso { display: grid; grid-template-columns: 1fr 1fr; gap: 44px clamp(32px, 7vw, 120px); padding-block: 0 72px; } .caso > * { grid-column: 1 / -1; } .caso > section:not(.ancha) { grid-column: auto; }
+.volver { justify-self: start; text-decoration: none; color: var(--suave); padding: 10px 0; } .volver:hover { color: var(--texto); }
+.caso h1 { font-size: clamp(52px, 10.6vw, 168px); font-weight: 300; letter-spacing: -.055em; line-height: .95; outline: none; } .caso .para { font-size: clamp(20px, 2vw, 27px); margin-top: 18px; max-width: 40ch; line-height: 1.35; }
+.caso .ficha { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-top: 1px solid var(--linea); padding-top: 16px; } .aviso { color: var(--accion); }
+.caso .figura { display: grid; place-items: center; } .caso .marco { width: 100%; height: auto; max-width: 1060px; } .caso .marco[data-forma=movil] { max-width: 330px; }
+.caso section h2 { font-size: 26px; font-weight: 400; letter-spacing: -.02em; margin-bottom: 12px; } .caso section > p { font-size: 19px; max-width: 54ch; } .decisiones { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px; margin-top: 28px; } .decisiones h3 { font-size: 19px; font-weight: 500; margin-bottom: 4px; } .decisiones p { color: var(--suave); }
+.siguiente { text-decoration: none; border-top: 1px solid var(--linea); padding-top: 24px; } .siguiente span { color: var(--suave); display: block; } .siguiente strong { font-size: clamp(44px, 7vw, 108px); font-weight: 300; letter-spacing: -.05em; line-height: 1.05; } .siguiente:hover strong { color: var(--accion); }
+
+@media (max-width: 960px) {
+  .cab nav { order: 3; flex-basis: 100%; justify-content: space-between; border-top: 1px solid var(--linea); }
+  .nombre { white-space: normal; } .tabla { grid-template-columns: minmax(0, 1fr); gap: 22px; } .tabla .centro { order: -1; height: 400px; } .marco { max-height: 400px; } .marco[data-forma=escritorio] { --a: min(412px, 56vw); } .marco[data-forma=juego] { --a: min(371px, 50vw); } .marco[data-forma=movil] { --a: 400px; --b: 188px; }
+  .ficha { grid-template-columns: 1fr 1fr; } .riel { grid-template-columns: minmax(0, 1fr); gap: 18px; } .sec, .caso { grid-template-columns: minmax(0, 1fr); } .sec { padding-block: 56px; } .caso > section:not(.ancha) { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {  .cab { gap: 8px 6px; } .cab .boton { padding: 0 16px; } .tabla .centro { height: auto; min-height: 230px; } .marco[data-forma=movil] { --a: 360px; --b: 168px; } }
+/* El título recibe el foco por código al abrir un caso; no es un control */
+.product .caso h1:focus-visible { outline: none; }
+@media (max-width: 380px) { .cab .boton { padding: 0 12px; font-size: 15px; } .cab .controles button { min-width: 40px; } .cab { column-gap: 4px; } .cab .marca { font-size: 17px; } }
+</style>
+<link rel="stylesheet" href="placeholders.css"></head>
+<body>
+<div class="tile-frame">
+  <nav class="tile-nav" aria-label="Direcciones"><a href="direccion-1-para-quien.html">1 · Para quién</a><a href="direccion-2-lo-que-hay-detras.html">2 · Lo que hay detrás</a><a href="direccion-3-un-marco.html" aria-current="page">3 · Un marco</a><a href="direccion-4-cables.html">4 · Cables</a></nav>
+  <p>Dirección 3 de 3</p>
+  <h1>Un marco</h1>
+  <p>Un solo marco en el centro se convierte en computadora, celular o pantalla de juego según el proyecto. Se cambia de uno a otro sin salir de la pantalla, con el riel de abajo o con las flechas del teclado. Arranca en negro y tiene tema claro.</p>
+  <ul class="chips"><li>Empático</li><li>Elegante</li><li>Preciso</li></ul>
+</div>
+<main class="product" id="producto"></main>
+<div class="tile-frame">
+  <h2>En el celular</h2>
+  <p>La misma página, en un marco de 390 px. Se puede usar.</p>
+  <div class="telefonos">
+    <figure class="telefono"><iframe title="Inicio en celular, tema oscuro" src="direccion-3-un-marco.html?solo=1"></iframe><figcaption>Inicio, tema oscuro</figcaption></figure>
+    <figure class="telefono"><iframe title="Caso en celular, tema claro" src="direccion-3-un-marco.html?solo=1&tema=claro#/proyecto/profesor-go"></iframe><figcaption>Caso Profesor GO, tema claro</figcaption></figure>
+  </div>
+</div>
+<div class="tile-frame">
+  <h2>Cómo la vive cada visitante</h2>
+  <div class="visitas">
+    <div><h3>Reclutador, con un minuto</h3><p>Recorre los siete proyectos sin hacer scroll. Rol, equipo y estado cambian siempre en el mismo lugar.</p></div>
+    <div><h3>Cliente, desde el celular</h3><p>Ve primero la captura y para quién era. Toca otro proyecto y el marco cambia de forma.</p></div>
+    <div><h3>Líder de diseño, antes de la entrevista</h3><p>Abre el caso y pasa al siguiente sin volver al inicio.</p></div>
+  </div>
+</div>
+<div class="tile-frame"><h2>Estados</h2><p>El formulario cuando algo falta, mientras envía, cuando falla y cuando llega. El vacío está en Hobbies; el proyecto sin capturas, en TerraQuake.</p></div>
+<div class="estados">
+  <div><p>Datos por corregir</p><div class="product" data-form="errores"></div></div><div><p>Enviando</p><div class="product" data-form="enviando"></div></div>
+  <div><p>No se pudo enviar</p><div class="product" data-form="fallo"></div></div><div><p>Enviado</p><div class="product" data-form="enviado"></div></div>
+</div>
+<div class="tile-frame">
+  <h2>Color y letra</h2>
+  <p>Host Grotesk en todo: fina en los nombres, normal en la lectura. El acento sale de tu paleta 3 y solo marca dónde estás.</p>
+  <ul class="muestras"><li><i style="background:#000"></i>Negro<br>#000000</li><li><i style="background:#fff"></i>Blanco<br>#ffffff</li><li><i style="background:#17bebb"></i>Tropical Teal, sobre negro<br>#17bebb · 9.12:1</li><li><i style="background:#0e7c7b"></i>Teal, sobre blanco<br>#0e7c7b · 5.01:1</li></ul>
+</div>
+<script src="comun.js"></script>
+<script>
+const { proyectos, estado: e, L, T, imagen } = P;
+const cab = () => `<header class="cab w"><a class="marca" href="#/">Emilio P.</a><nav aria-label="Principal"><a href="#/proyectos">${T('proyectos')}</a><a href="#/sobre">${T('sobre')}</a><a href="#/contacto">${T('escribeme')}</a></nav>${P.controles(true)}${P.cv()}</header>`;
+const act = () => proyectos.find((p) => p.id === e.activo);
+const contenido = (p) => imagen(p, { movil: p.forma === 'movil' });
+const lado = (p) => `<p>${T('para')} ${L(p.para)}.</p><a class="boton" href="#/proyecto/${p.id}">${T('ver')}<span class="sr">: ${p.nombre}</span></a>`;
+const fichaDe = (p) => P.ficha(p, ['rol', 'equipo', 'estado']);
+const inicio = () => { const p = act();
+  return `${cab()}<section class="escena w" id="s-proyectos"><h1>${e.lang === 'es' ? 'Emilio Puga diseña interfaces y las programa.' : 'Emilio Puga designs interfaces and builds them.'}</h1>
+    <p class="nombre" aria-live="polite">${p.nombre}</p>
+    <div class="tabla"><div class="lado">${lado(p)}</div><div class="centro"><div class="marco" data-forma="${p.forma}">${contenido(p)}</div></div><div class="datos">${fichaDe(p)}</div></div>
+    <div class="riel" role="group" aria-label="${T('proyectos')}">${['apps', 'web', 'juegos'].map((r) => `<div><h2>${T(r)}</h2><ul>${proyectos.filter((x) => x.rama === r).map((x) => `<li><button type="button" id="r-${x.id}" data-ir="${x.id}" aria-pressed="${x.id === p.id}">${x.nombre}</button></li>`).join('')}</ul></div>`).join('')}</div></section>
+  <section class="w" id="s-sobre"><div class="sec sobre"><div><h2>${T('sobre')}</h2><img src="img/retrato-bn.webp" alt="Emilio Puga se acomoda los lentes de sol y sonríe"></div><div><p class="bio">${T('bio1')}</p><p>${T('bio2')}</p><div class="hobbies"><div><h3>${T('foto')}</h3><p>${T('fotoVacio')}</p></div><div><h3>${T('dj')}</h3><p>${T('djVacio')}</p></div></div></div></div></section>
+  <section class="w" id="s-contacto"><div class="sec contacto"><div><h2>${T('contactoT')}</h2><p class="sub">${T('contactoS')}</p></div><div data-contacto>${P.formulario()}</div></div></section>`; };
+const $ = (s) => document.querySelector('#producto ' + s);
+// Se cambia solo lo necesario para que el marco se transforme en vez de reaparecer
+const elegir = (id) => { e.activo = id; const p = act(); $('.nombre').textContent = p.nombre; $('.lado').innerHTML = lado(p); $('.datos').innerHTML = fichaDe(p); const m = $('.marco'); m.dataset.forma = p.forma; m.innerHTML = contenido(p); document.querySelectorAll('#producto [data-ir]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.ir === id)); };
+const orden = () => [...document.querySelectorAll('#producto [data-ir]')].map((b) => b.dataset.ir);
+document.addEventListener('click', (ev) => { const b = ev.target.closest('[data-ir]'); if (b) elegir(b.dataset.ir); });
+document.addEventListener('keydown', (ev) => { if (!['ArrowLeft', 'ArrowRight'].includes(ev.key) || ev.target.matches('input, textarea') || !$('.riel')) return; const o = orden(), i = (o.indexOf(e.activo) + (ev.key === 'ArrowRight' ? 1 : -1) + o.length) % o.length; const enRiel = ev.target.matches('[data-ir]'); elegir(o[i]); if (enRiel) $(`#r-${o[i]}`).focus(); });
+P.iniciar({ inicio, casoDe: (p) => { e.activo = p.id; return `${cab()}<div class="w">${P.caso(p, `<div class="marco" data-forma="${p.forma}">${contenido(p)}</div>`)}</div>`; }, tema: 'oscuro' });
+</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fondos para la dirección 4</title>
+<link rel="stylesheet" href="../../direcciones/base.css">
+<style>
+body { background: #e9e9ea; }
+.barra { position: sticky; top: 0; z-index: 5; background: #e9e9ea; border-bottom: 1px solid #8a8a90; padding-block: 10px !important; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.barra div { display: flex; flex-wrap: wrap; gap: 6px; }
+.barra button { min-height: 44px; padding: 4px 14px; border: 1px solid #77777e; border-radius: 9px; background: #fff; font-size: 16px; }
+.barra #botones { display: contents; }
+.barra .ajuste { flex-wrap: nowrap; align-items: center; gap: 10px; min-height: 44px; }
+.barra input[type=range] { width: 114px; min-width: 60px; flex-shrink: 1; height: 44px; accent-color: #000; }
+.barra output { min-width: 52px; font-variant-numeric: tabular-nums; }
+.barra button:disabled, .barra .apagado { color: #5c5c62; }
+.barra button[aria-pressed=true] { box-shadow: 0 0 0 2px #000; border-color: #000; }
+#marco { display: block; width: 100%; height: max(620px, calc(100vh - var(--barra, 66px))); border: 0; margin: 0 auto; background: #000; }
+#marco.movil { width: 390px; max-width: 100%; height: 844px; }
+.ideas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 26px 34px; margin-top: 20px; }
+.ideas h3 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+/* En un panel angosto la barra taparía media pantalla */
+@media (max-width: 700px) { .barra { position: static; } }
+</style>
+</head>
+<body>
+<div class="tile-frame">
+  <nav class="tile-nav" aria-label="Volver"><a href="../../direcciones/direccion-4-cables.html">Volver a la dirección 4</a></nav>
+  <h1>Ideas de fondo</h1>
+  <p>Van sobre tu inicio real. Prende y apaga capas, o júntalas. Mueve el cursor: algunas responden.</p>
+</div>
+<div class="tile-frame barra" id="barra">
+  <div id="botones"></div>
+  <div class="ajuste"><label for="paso">Espacio entre puntos</label><input type="range" id="paso" min="12" max="64" step="2"><output for="paso"></output></div>
+  <div class="ajuste"><label for="luz">Luz del fondo</label><input type="range" id="luz" min="0" max="250" step="10"><output for="luz"></output></div>
+  <div class="ajuste"><label for="foto">Luz de la foto</label><input type="range" id="foto" min="0" max="250" step="10"><output for="foto"></output></div>
+  <button type="button" id="original">Valores originales</button>
+</div>
+<iframe id="marco" title="Inicio de la dirección 4 con el fondo elegido" src="../../direcciones/direccion-4-cables.html?solo=1&amp;sinfondo"></iframe>
+<div class="tile-frame">
+  <h2>Qué hace cada una</h2>
+  <div class="ideas" id="ideas"></div>
+</div>
+<script src="fondos.js?6"></script>
+<script>
+const IDEAS = {
+  corriente: ['Corriente', 'Un pulso de luz recorre cada cable, dibuja el ícono y enciende el círculo del final. Al pasar, ilumina la pared.'],
+  haz: ['Cables al fondo', 'Decenas de cables finos a distinta distancia, los cercanos fuera de foco. Se mecen y siguen al cursor.'],
+  planos: ['Planos', 'Bocetos de interfaces que se dibujan y se borran: escritorio, mapa, videojuego, catálogo y tareas.'],
+  rejilla: ['Rejilla viva', 'Puntos como los de un lienzo de diseño. La luz de la corriente y la del cursor los enciende y los aparta a su paso.'],
+  luz: ['Luz', 'Los colores de los cables iluminan toda la pared, con grano fino.'],
+};
+const MEZCLAS = { recomendada: ['corriente', 'rejilla'], ninguna: [] };
+const marco = document.getElementById('marco'), barra = document.getElementById('barra'), botones = document.getElementById('botones');
+let fondo, activas = new Set(MEZCLAS.recomendada), tema = 'oscuro', movil = false, pausa = false;
+const b = (k, v, on, x) => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${on}">${x}</button>`;
+const pintarBarra = () => {
+  const f = document.activeElement?.dataset, k = f?.k, v = f?.v;
+  botones.innerHTML = `<div role="group" aria-label="Capas">${Object.entries(IDEAS).map(([q, [n]]) => b('capa', q, activas.has(q), n)).join('')}</div><div role="group" aria-label="Atajos"><button type="button" data-k="mezcla" data-v="recomendada">Recomendada</button><button type="button" data-k="mezcla" data-v="ninguna">Quitar todo</button></div><div role="group" aria-label="Vista">${b('tema', 'oscuro', tema === 'oscuro', 'Negro')}${b('tema', 'claro', tema === 'claro', 'Blanco')}${b('movil', '1', movil, 'Celular')}${b('pausa', '1', pausa, 'Pausar')}</div>`;
+  // Cada control se apaga si ninguna capa prendida lo usa
+  [['paso', ['rejilla']], ['luz', ['corriente', 'rejilla', 'luz']], ['foto', Object.keys(IDEAS)]].forEach(([id, usan]) => { const i = document.getElementById(id), on = usan.some((q) => activas.has(q)); i.disabled = !on; i.closest('.ajuste').classList.toggle('apagado', !on); });
+  if (k) barra.querySelector(`[data-k="${k}"][data-v="${v}"]`)?.focus();
+};
+const ORIGINAL = { paso: 28, luz: 100, foto: 100 }; let valores = { ...ORIGINAL };
+try { valores = { ...valores, ...JSON.parse(localStorage.getItem('fondos-ajustes-2')) }; } catch { /* sin guardado, se usan los originales */ }
+const ajustar = () => {
+  Object.entries(valores).forEach(([id, v]) => { const i = document.getElementById(id), t = id === 'paso' ? `${v} px` : `${v} %`; i.value = v; i.setAttribute('aria-valuetext', t); i.nextElementSibling.value = t; });
+  document.getElementById('original').disabled = Object.keys(ORIGINAL).every((k) => valores[k] === ORIGINAL[k]);
+  if (fondo) { fondo.ajustes.paso = valores.paso; fondo.ajustes.luz = valores.luz / 100; fondo.ajustes.foto = valores.foto / 100; if (pausa || fondo.quieto) fondo.pintar(); }
+  try { localStorage.setItem('fondos-ajustes-2', JSON.stringify(valores)); } catch { /* sin guardado */ }
+};
+const aplicar = () => { if (!fondo) return; Object.keys(IDEAS).forEach((k) => { fondo.capas[k] = activas.has(k); }); fondo.pausar(pausa); ajustar(); if (pausa) fondo.pintar(); };
+// Solo se muestra el inicio: el marco no tiene scroll propio
+const medir = () => { const h = marco.contentDocument?.querySelector('.hero'); if (h) marco.style.height = movil ? `${h.offsetTop + h.clientHeight + 24}px` : ''; };
+const alCargar = () => { const w = marco.contentWindow; if (!w.cambiar || w.conFondo) return; w.conFondo = true; const st = w.document.createElement('style'); st.textContent = 'html { overflow: hidden; }'; w.document.head.append(st); fondo = montar(w); marco.contentWindow.cambiar('tema', tema); aplicar(); };
+marco.addEventListener('load', alCargar); if (marco.contentDocument?.readyState === 'complete') alCargar();
+barra.addEventListener('click', (ev) => {
+  const n = ev.target.closest('button'); if (!n) return; if (n.id === 'original') { valores = { ...ORIGINAL }; ajustar(); document.getElementById('paso').focus(); return; } const { k, v } = n.dataset;
+  if (k === 'capa') activas.has(v) ? activas.delete(v) : activas.add(v);
+  if (k === 'mezcla') activas = new Set(MEZCLAS[v]);
+  if (k === 'tema') { tema = v; marco.contentWindow.cambiar('tema', v); }
+  if (k === 'movil') { movil = !movil; marco.classList.toggle('movil', movil); marco.style.height = ''; setTimeout(medir, 400); }
+  if (k === 'pausa') pausa = !pausa;
+  aplicar(); pintarBarra();
+});
+barra.addEventListener('input', (ev) => { if (ev.target.id in valores) { valores[ev.target.id] = +ev.target.value; ajustar(); } });
+new ResizeObserver(() => document.documentElement.style.setProperty('--barra', `${barra.offsetHeight}px`)).observe(barra);
+document.getElementById('ideas').innerHTML = Object.values(IDEAS).map(([n, d]) => `<div><h3>${n}</h3><p>${d}</p></div>`).join('');
+pintarBarra(); ajustar();
+</script>
+</body>
+</html>

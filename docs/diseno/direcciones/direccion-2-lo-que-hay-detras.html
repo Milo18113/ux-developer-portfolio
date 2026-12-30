@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dirección 2 · Lo que hay detrás</title>
+<link rel="stylesheet" href="base.css">
+<style>
+.product, .claro { --fondo: #ffffff; --texto: #000000; --suave: #5b5b60; --linea: #dcdcdf; --control: #85858c; --accion: #d62246; --sobre-accion: #ffffff; --hueco: #f0f0f2; }
+.negro { --fondo: #000000; --texto: #ffffff; --suave: #a9a9b0; --linea: #2c2c31; --control: #77777f; --accion: #f45b69; --sobre-accion: #000000; --hueco: #18181b; }
+.product, .bloque { background: var(--fondo); color: var(--texto); }
+.product { font: 400 17px/1.5 'Archivo', system-ui, sans-serif; }
+.product :focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
+/* Retícula de cuatro columnas a la vista */
+.bloque { position: relative; }
+.w { position: relative; max-width: 1440px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+.reticula { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 0; background: linear-gradient(90deg, var(--linea) 1px, transparent 1px) 0 0 / 25% 100%; border-right: 1px solid var(--linea); }
+.reticula > * { padding-inline: 18px; }
+
+.cab { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding-block: 16px; }
+.marca { font-weight: 700; font-stretch: 118%; font-size: 19px; text-decoration: none; margin-right: auto; padding: 10px 0; }
+.cab nav { display: flex; gap: 24px; } .cab nav a { text-decoration: none; padding: 11px 0; }
+.cab nav a:hover { text-decoration: underline; text-decoration-color: var(--accion); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.controles button { min-width: 44px; height: 44px; font-weight: 600; text-align: center; }
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; background: var(--texto); color: var(--fondo); font-weight: 600; text-decoration: none; transition: background .15s, color .15s; }
+.boton:hover { background: var(--accion); color: var(--sobre-accion); }
+.boton:disabled { background: var(--hueco); color: var(--suave); cursor: default; }
+.boton.secundario { background: none; color: var(--texto); box-shadow: inset 0 0 0 1px var(--control); }
+
+h1, h2 { font-weight: 650; font-stretch: 122%; letter-spacing: -.035em; line-height: .98; }
+.portada { min-height: min(720px, 86vh); align-content: stretch; }
+.portada .texto { grid-column: 1 / 3; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding-block: 44px 36px; }
+.portada h1 { font-size: clamp(56px, 8.6vw, 132px); position: relative; z-index: 2; pointer-events: none; }
+.portada .texto p { font-size: 21px; line-height: 1.4; max-width: 30ch; } .portada .texto p + p { color: var(--suave); font-size: 17px; margin-top: 12px; }
+.portada .retrato { grid-column: 3 / 5; position: relative; padding: 0; min-height: 420px; }
+.portada .retrato > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+
+/* El texto tapa las líneas de la retícula para que se lea limpio */
+.reticula :is(h1, h2, h3, p, dt, dd), .caso :is(h1, h2, h3, p, dt, dd) { background: var(--fondo); width: fit-content; }
+.reticula .nota-retrato { background: #000; width: auto; }
+
+/* Los puntos: única aparición del color */
+.lamina { position: relative; }
+.punto { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; display: grid; place-items: center; z-index: 3; }
+.punto span { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--accion); color: var(--sobre-accion); font-size: 15px; font-weight: 700; box-shadow: 0 0 0 3px var(--fondo); transition: transform .18s ease-out, box-shadow .18s; }
+.punto:hover span { transform: scale(1.15); } .punto[aria-pressed=true] span { transform: scale(1.3); box-shadow: 0 0 0 2px var(--fondo), 0 0 0 5px var(--accion); }
+.nota-retrato { position: absolute; left: 18px; right: 18px; bottom: 18px; background: #000; color: #fff; padding: 14px 16px; }
+.nota-retrato[hidden] { display: none; }
+
+.proyecto { padding-block: 0; }
+.proyecto .cabeza { grid-column: 1 / 4; padding-block: 64px 32px; } .proyecto .meta { padding-block: 70px 32px; }
+.proyecto h2 { font-size: clamp(42px, 6.2vw, 92px); } .proyecto .cabeza p { font-size: 21px; line-height: 1.4; margin-top: 16px; max-width: 40ch; }
+.proyecto .lamina { grid-column: 1 / 4; padding: 0; align-self: start; } .lamina .hoja { position: relative; } .lamina:not(.alta) img { width: 100%; outline: 1px solid var(--linea); }
+.lamina.alta { background: var(--hueco); } .lamina.alta .hoja { position: relative; width: min(300px, 74%); margin: 36px auto; }
+.proyecto .notas { padding-block: 0 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+.decisiones { counter-reset: n; }
+.notas .decisiones li { counter-increment: n; padding: 14px 0 14px 40px; border-top: 1px solid var(--linea); position: relative; transition: opacity .18s; }
+.notas .decisiones li:first-child { border-top: 0; padding-top: 0; } .notas .decisiones li:first-child::before { top: 0; }
+.notas .decisiones li::before { content: counter(n); position: absolute; left: 0; top: 14px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--accion); font-size: 14px; font-weight: 700; }
+.notas .decisiones li.activa::before { background: var(--accion); color: var(--sobre-accion); }
+.decisiones h3 { font-size: 17px; font-weight: 700; line-height: 1.35; } .decisiones p { color: var(--suave); } .notas li.activa p { color: var(--texto); }
+.aire { height: 72px; }
+.meta .ficha { grid-template-columns: 1fr; gap: 10px; }
+.ficha { display: grid; gap: 14px 24px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); } .ficha dt { color: var(--suave); font-size: 15px; } .ficha dd { margin: 0; }
+.estado { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.enlace { font-weight: 700; padding: 12px 0; align-self: start; text-decoration-color: var(--accion); text-decoration-thickness: 2px; text-underline-offset: 6px; } .enlace:hover { color: var(--accion); }
+
+.mas { padding-block: 72px; } .mas > * { grid-column: 1 / -1; }
+.titulo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 28px; } .titulo h2, .sobre h2, .contacto h2 { font-size: clamp(36px, 4.4vw, 62px); }
+.filtros { display: flex; } .filtros button { min-height: 44px; padding: 0 16px; border: 1px solid var(--control); margin-left: -1px; } .filtros button:hover { background: var(--hueco); } .filtros [aria-pressed=true], .filtros [aria-pressed=true]:hover { background: var(--texto); color: var(--fondo); border-color: var(--texto); }
+.mas .lista { padding: 0; } .lista a { display: grid; grid-template-columns: repeat(4, 1fr); padding: 18px 0; border-top: 1px solid var(--linea); text-decoration: none; background: var(--fondo); align-items: baseline; } .lista a > * { padding-inline: 18px; }
+.lista strong { font-size: 22px; font-weight: 650; font-stretch: 115%; letter-spacing: -.02em; } .lista a:hover { background: var(--texto); color: var(--fondo); }
+.sobre > div { grid-column: 1 / 4; padding-block: 72px; } .sobre .bio { font-size: clamp(22px, 2.3vw, 31px); line-height: 1.32; margin: 28px 0 18px; } .sobre .hobbies { grid-column: 4; padding-block: 80px 72px; display: grid; gap: 28px; align-content: start; } .hobbies h3 { font-size: 17px; font-weight: 700; } .hobbies p { color: var(--suave); }
+.contacto > div { padding-block: 72px; } .contacto > div:first-child { grid-column: 1 / 3; } .contacto > div:first-child p { margin-top: 18px; max-width: 36ch; } .contacto > div:last-child { grid-column: 3 / 5; background: var(--fondo); }
+.formulario { display: grid; gap: 20px; } .campo label { display: block; font-weight: 700; margin-bottom: 6px; } .campo input, .campo textarea { width: 100%; min-height: 48px; padding: 11px 14px; background: var(--fondo); border: 1px solid var(--control); border-radius: 0; resize: vertical; }
+.campo [aria-invalid] { border: 2px solid var(--accion); padding: 10px 13px; } .campo :disabled { background: var(--hueco); color: var(--suave); } .campo .error { margin-top: 6px; font-weight: 600; } .formulario .boton { justify-self: start; }
+.mensaje h3 { font-size: 26px; font-weight: 650; font-stretch: 115%; letter-spacing: -.02em; line-height: 1.2; margin-bottom: 8px; } .mensaje .boton { margin-top: 18px; } .mensaje.fallo { border: 2px solid var(--accion); padding: 16px 18px; }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 40px); background: #000; color: #fff; outline: 1px solid #fff; padding: 14px 20px; z-index: 9; }
+
+.caso { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 0; padding-block: 8px 72px; background: linear-gradient(90deg, var(--linea) 1px, transparent 1px) 0 0 / 25% 100%; }
+.caso > * { grid-column: 1 / -1; padding-inline: 18px; } .volver { justify-self: start; padding-block: 10px; text-decoration: none; } .volver:hover { text-decoration: underline; }
+.caso h1 { font-size: clamp(46px, 9vw, 140px); outline: none; } .caso .para { font-size: clamp(20px, 2vw, 26px); line-height: 1.35; margin-top: 18px; max-width: 44ch; }
+.caso .figura { padding: 0; background: var(--fondo); } .caso .con-notas { display: grid; grid-template-columns: 3fr 1fr; } .con-notas .notas { padding: 0 18px; } .caso .figura > img { width: 100%; outline: 1px solid var(--linea); }
+.caso > section { grid-column: span 2; } .caso > .ancha { grid-column: 1 / -1; } .caso section h2 { font-size: 26px; letter-spacing: -.02em; margin-bottom: 12px; } .caso section > p { font-size: 19px; max-width: 48ch; }
+.caso .ancha .decisiones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 36px; } .caso.anotado .ancha { display: none; }
+.aviso { font-weight: 600; } .siguiente { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: baseline; text-decoration: none; border-top: 1px solid var(--texto); padding-block: 20px; background: var(--fondo); } .siguiente strong { font-size: clamp(32px, 4.6vw, 64px); font-weight: 650; font-stretch: 122%; letter-spacing: -.03em; line-height: 1; } .siguiente:hover strong { color: var(--accion); }
+.sin-captura { display: grid; place-items: center; text-align: center; min-height: 240px; padding: 24px; color: var(--suave); border: 1px dashed var(--control); }
+
+@media (max-width: 860px) {
+  .reticula, .caso { background-size: 50% 100%; } .reticula { grid-template-columns: minmax(0, 1fr); } .reticula > *, .proyecto .cabeza, .proyecto .lamina, .portada .texto, .portada .retrato, .sobre > div, .sobre .hobbies, .contacto > div:first-child, .contacto > div:last-child { grid-column: 1; }
+  .reticula > * { padding-inline: 14px; } .reticula > .lamina, .portada .retrato { padding: 0; }
+  .portada .texto { padding-block: 24px 28px; gap: 24px; } .portada .retrato { min-height: 440px; }
+  .proyecto .cabeza { padding-block: 48px 8px; } .proyecto .meta { padding-block: 12px 28px; } .meta .ficha { grid-template-columns: 1fr 1fr; } .proyecto .notas { padding-block: 24px 0; background: var(--fondo); } .aire { height: 40px; }
+  .proyecto > .meta { grid-row: 2; }
+  /* Los puntos de esta captura están juntos: en el celular se acerca la imagen */
+  .lamina.cerca { overflow: hidden; aspect-ratio: 1; } .lamina.cerca .hoja { position: relative; width: 175%; } .lamina.cerca img { max-width: none; width: 100%; }
+  .proyecto h2, .caso h1 { font-size: clamp(28px, 9.4vw, 60px); } .titulo h2, .sobre h2, .contacto h2, .siguiente strong { font-size: clamp(32px, 9.5vw, 48px); }
+  .cab nav { order: 3; flex-basis: 100%; justify-content: space-between; border-top: 1px solid var(--linea); } .cab { gap: 8px; } .cab .boton { min-height: 44px; padding: 0 16px; }
+  .filtros button { padding: 0 13px; } .lista a { grid-template-columns: 1fr auto; gap: 2px 0; } .lista a > * { padding-inline: 0; } .lista .rol, .lista .anio { display: none; } .mas .lista { padding-inline: 14px; }
+  .sobre > div { padding-block: 48px 8px; } .sobre .hobbies { padding-block: 16px 48px; } .contacto > div { padding-block: 48px 8px; } .contacto > div:last-child { padding-block: 16px 48px; }
+  .caso > section { grid-column: 1 / -1; } .caso .con-notas { grid-template-columns: minmax(0, 1fr); gap: 24px; } .caso .ancha .decisiones { grid-template-columns: 1fr; } .caso > * { padding-inline: 14px; }
+}
+/* El título recibe el foco por código al abrir un caso; no es un control */
+.product .caso h1:focus-visible { outline: none; }
+@media (max-width: 380px) { .cab .boton { padding: 0 12px; font-size: 15px; } .cab .controles button { min-width: 40px; } .cab { column-gap: 4px; } .cab .marca { font-size: 17px; } }
+</style>
+<link rel="stylesheet" href="placeholders.css"></head>
+<body>
+<div class="tile-frame">
+  <nav class="tile-nav" aria-label="Direcciones"><a href="direccion-1-para-quien.html">1 · Para quién</a><a href="direccion-2-lo-que-hay-detras.html" aria-current="page">2 · Lo que hay detrás</a><a href="direccion-3-un-marco.html">3 · Un marco</a><a href="direccion-4-cables.html">4 · Cables</a></nav>
+  <p>Dirección 2 de 3</p>
+  <h1>Lo que hay detrás</h1>
+  <p>Cada captura lleva puntos numerados que explican por qué algo está ahí. El color solo aparece en las decisiones: hasta la corbata del retrato lo es. Bloques blancos y negros en una sola página, sin selector de tema, sobre una retícula que se deja ver.</p>
+  <ul class="chips"><li>Empático</li><li>Elegante</li><li>Preciso</li></ul>
+</div>
+<main class="product" id="producto"></main>
+<div class="tile-frame">
+  <h2>En el celular</h2>
+  <p>La misma página, en un marco de 390 px. Se puede usar.</p>
+  <div class="telefonos">
+    <figure class="telefono"><iframe title="Inicio en celular" src="direccion-2-lo-que-hay-detras.html?solo=1"></iframe><figcaption>Inicio</figcaption></figure>
+    <figure class="telefono"><iframe title="Caso en celular" src="direccion-2-lo-que-hay-detras.html?solo=1#/proyecto/interact2hack"></iframe><figcaption>Caso Interact2Hack</figcaption></figure>
+  </div>
+</div>
+<div class="tile-frame">
+  <h2>Cómo la vive cada visitante</h2>
+  <div class="visitas">
+    <div><h3>Reclutador, con un minuto</h3><p>Ve la cara, el nombre y tres proyectos en grande, uno por rama. El CV está arriba.</p></div>
+    <div><h3>Cliente, desde el celular</h3><p>Toca un punto y entiende por qué una pantalla es así. Eso le muestra cómo sería trabajar juntos.</p></div>
+    <div><h3>Líder de diseño, antes de la entrevista</h3><p>Lee las decisiones sobre la interfaz real sin abrir un documento largo.</p></div>
+  </div>
+</div>
+<div class="tile-frame"><h2>Estados</h2><p>El formulario cuando algo falta, mientras envía, cuando falla y cuando llega. El vacío está en Hobbies; el proyecto sin capturas, en TerraQuake.</p></div>
+<div class="estados">
+  <div><p>Datos por corregir</p><div class="product" data-form="errores"></div></div><div><p>Enviando</p><div class="product" data-form="enviando"></div></div>
+  <div><p>No se pudo enviar</p><div class="product" data-form="fallo"></div></div><div><p>Enviado</p><div class="product" data-form="enviado"></div></div>
+</div>
+<div class="tile-frame">
+  <h2>Color y letra</h2>
+  <p>Archivo en todo: ancha en los títulos, normal en la lectura. El rojo sale de tus paletas 2 y 3, uno para cada fondo.</p>
+  <ul class="muestras"><li><i style="background:#fff"></i>Blanco<br>#ffffff</li><li><i style="background:#000"></i>Negro<br>#000000</li><li><i style="background:#d62246"></i>Raspberry, sobre blanco<br>#d62246 · 5.03:1</li><li><i style="background:#f45b69"></i>Bubblegum Pink, sobre negro<br>#f45b69 · 6.55:1</li></ul>
+</div>
+<script src="comun.js"></script>
+<script>
+const { proyectos, estado: e, L, T, visibles, imagen, etiqueta } = P;
+const cab = () => `<header class="cab w"><a class="marca" href="#/">Emilio P.</a><nav aria-label="Principal"><a href="#/proyectos">${T('proyectos')}</a><a href="#/sobre">${T('sobre')}</a><a href="#/contacto">${T('escribeme')}</a></nav>${P.controles(false)}${P.cv()}</header>`;
+const conPuntos = (p) => p.decisiones.some((d) => d.x != null);
+const puntos = (p) => p.decisiones.map((d, i) => d.x == null ? '' : `<button type="button" class="punto" data-i="${i}" aria-pressed="false" aria-label="${i + 1}. ${L(d.t)}" style="left:${d.x}%;top:${d.y}%"><span aria-hidden="true">${i + 1}</span></button>`).join('');
+const lamina = (p) => p.id === 'profesor-go' ? `<div class="lamina alta"><div class="hoja">${imagen(p)}${puntos(p)}</div></div>` : `<div class="lamina ${p.id === 'interact2hack' ? 'cerca' : ''}"><div class="hoja">${imagen(p)}${puntos(p)}</div></div>`;
+const bloque = (p, i) => `<section class="bloque ${i % 2 ? 'negro' : 'claro'}" ${i ? '' : 'id="s-proyectos"'}><div class="w"><div class="reticula proyecto" data-anotado>
+  <div class="cabeza"><h2>${p.nombre}</h2><p>${T('para')} ${L(p.para)}.</p></div><div class="meta">${P.ficha(p, ['rama', 'rol', 'estado'])}</div>
+  ${lamina(p)}<div class="notas">${P.decisiones(p)}<a class="enlace" href="#/proyecto/${p.id}">${T('ver')}<span class="sr">: ${p.nombre}</span></a></div></div><div class="aire reticula"></div></div></section>`;
+const inicio = () => { const destacados = ['medibase', 'interact2hack', 'profesor-go'].map((id) => proyectos.find((p) => p.id === id)); const es = e.lang === 'es';
+  return `<div class="bloque negro">${cab()}<div class="w"><div class="reticula portada"><div class="texto"><h1>Emilio<br>Puga</h1><div><p>${es ? 'Diseño interfaces y las programo.' : 'I design interfaces and build them.'}</p><p>${es ? 'Toca los puntos: cada uno explica una decisión.' : 'Tap the dots: each one explains a decision.'}</p></div></div>
+    <div class="retrato"><img src="img/retrato-corbata.webp" alt="Emilio Puga se acomoda los lentes de sol y sonríe. La foto es en blanco y negro, salvo la corbata roja"><button type="button" class="punto" id="b-corbata" aria-expanded="false" aria-controls="nota" aria-label="${es ? 'Por qué la corbata es roja' : 'Why the tie is red'}" style="left:51%;top:66%"><span aria-hidden="true">?</span></button><p class="nota-retrato" id="nota" hidden>${es ? 'Aquí el color solo marca decisiones. Usar corbata fue una.' : 'Color only marks decisions here. Wearing a tie was one.'}</p></div></div></div></div>
+  ${destacados.map(bloque).join('')}
+  <section class="bloque negro"><div class="w"><div class="reticula mas"><div class="titulo"><h2>${es ? 'Todos los proyectos' : 'All work'}</h2>${P.filtros()}</div><ul class="lista">${visibles().map((p) => `<li><a href="#/proyecto/${p.id}"><strong>${p.nombre}</strong><span class="rama">${T(p.rama)}</span><span class="rol">${L(p.rol)}</span>${etiqueta(p)}</a></li>`).join('')}</ul></div></div></section>
+  <section class="bloque claro" id="s-sobre"><div class="w"><div class="reticula sobre"><div><h2>${T('sobre')}</h2><p class="bio">${T('bio1')}</p><p>${T('bio2')}</p></div><aside class="hobbies" aria-label="${T('hobbies')}"><div><h3>${T('foto')}</h3><p>${T('fotoVacio')}</p></div><div><h3>${T('dj')}</h3><p>${T('djVacio')}</p></div></aside></div></div></section>
+  <section class="bloque negro" id="s-contacto"><div class="w"><div class="reticula contacto"><div><h2>${T('contactoT')}</h2><p>${T('contactoS')}</p></div><div data-contacto>${P.formulario()}</div></div></div></section>`; };
+const casoDe = (p) => { const fig = conPuntos(p) ? `<div class="con-notas" data-anotado>${lamina(p)}<div class="notas">${P.decisiones(p)}</div></div>` : ''; const html = P.caso(p, fig); return `${cab()}<div class="w">${fig ? html.replace('class="caso"', 'class="caso anotado"') : html}</div>`; };
+const despues = () => {
+  document.querySelectorAll('#producto [data-anotado]').forEach((z) => {
+    const pts = [...z.querySelectorAll('.punto')], li = [...z.querySelectorAll('.decisiones li')]; let fijo = null;
+    const marcar = (i) => { pts.forEach((b) => b.setAttribute('aria-pressed', +b.dataset.i === i)); li.forEach((n, k) => n.classList.toggle('activa', k === i)); };
+    pts.forEach((b) => { const i = +b.dataset.i; b.onclick = () => { fijo = fijo === i ? null : i; marcar(fijo); }; b.onmouseenter = () => marcar(i); b.onmouseleave = () => marcar(fijo); });
+    if (pts.length) li.forEach((n, i) => { n.onmouseenter = () => marcar(i); n.onmouseleave = () => marcar(fijo); });
+  });
+  const c = document.querySelector('#b-corbata'); if (c) c.onclick = () => { const n = document.querySelector('#nota'); n.hidden = !n.hidden; c.setAttribute('aria-expanded', !n.hidden); };
+};
+P.iniciar({ inicio, casoDe, despues });
+</script>
+</body>
+</html>

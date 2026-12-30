@@ -1,0 +1,31 @@
+/* Portafolio 1 - https://coolors.co/134d9c-e8d6cb-d0ada7-ad6a6c-b58db6 */
+
+- CSV
+
+134d9c,e8d6cb,d0ada7,ad6a6c,b58db6
+
+- With #
+
+#134d9c, #e8d6cb, #d0ada7, #ad6a6c, #b58db6
+
+- Array
+
+["134d9c","e8d6cb","d0ada7","ad6a6c","b58db6"]
+
+- Object
+
+{"Steel Azure":"134d9c","Powder Petal":"e8d6cb","Cotton Rose":"d0ada7","Terracotta Clay":"ad6a6c","Amethyst Smoke":"b58db6"}
+
+- Extended Array
+
+[{"name":"Steel Azure","hex":"134d9c","rgb":[19,77,156],"cmyk":[88,51,0,39],"hsb":[215,88,61],"hsl":[215,78,34],"lab":[34,13,-48]},{"name":"Powder Petal","hex":"e8d6cb","rgb":[232,214,203],"cmyk":[0,8,13,9],"hsb":[23,13,91],"hsl":[23,39,85],"lab":[87,4,8]},{"name":"Cotton Rose","hex":"d0ada7","rgb":[208,173,167],"cmyk":[0,17,20,18],"hsb":[9,20,82],"hsl":[9,30,74],"lab":[74,12,8]},{"name":"Terracotta Clay","hex":"ad6a6c","rgb":[173,106,108],"cmyk":[0,39,38,32],"hsb":[358,39,68],"hsl":[358,29,55],"lab":[52,27,10]},{"name":"Amethyst Smoke","hex":"b58db6","rgb":[181,141,182],"cmyk":[1,23,0,29],"hsb":[299,23,71],"hsl":[299,22,63],"lab":[64,22,-16]}]
+
+- XML
+
+<palette>
+  <color name="Steel Azure" hex="134d9c" r="19" g="77" b="156" />
+  <color name="Powder Petal" hex="e8d6cb" r="232" g="214" b="203" />
+  <color name="Cotton Rose" hex="d0ada7" r="208" g="173" b="167" />
+  <color name="Terracotta Clay" hex="ad6a6c" r="173" g="106" b="108" />
+  <color name="Amethyst Smoke" hex="b58db6" r="181" g="141" b="182" />
+</palette>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab · Tipografía y color</title>
+<link rel="stylesheet" href="fuentes.css"><link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<section class="panel" aria-label="Controles del lab">
+  <header><h1>Lab de tipografía y color</h1></header>
+  <div class="tabs" role="tablist"><button role="tab" id="t-inicio" aria-controls="h-inicio">Combos</button><button role="tab" id="t-letra" aria-controls="h-letra">Letra</button><button role="tab" id="t-color" aria-controls="h-color">Color</button><button role="tab" id="t-guardadas" aria-controls="h-guardadas">Guardadas</button></div>
+  <div class="hoja" id="h-inicio" role="tabpanel" aria-labelledby="t-inicio"></div>
+  <div class="hoja" id="h-letra" role="tabpanel" aria-labelledby="t-letra" hidden></div>
+  <div class="hoja" id="h-color" role="tabpanel" aria-labelledby="t-color" hidden></div>
+  <div class="hoja" id="h-guardadas" role="tabpanel" aria-labelledby="t-guardadas" hidden></div>
+  <div class="pie"><button class="b" id="deshacer" disabled>Deshacer</button><button class="b" id="guardar">Guardar</button><button class="b fuerte" id="copiar" style="grid-column:1/-1">Copiar para Claude</button></div>
+</section>
+<main class="escenario">
+  <div class="barra">
+    <div role="group" aria-label="Dispositivo"><button data-disp="escritorio">Computadora</button><button data-disp="movil">Celular</button></div>
+    <div role="group" aria-label="Pantalla"><button data-ir="#/">Portada</button><button data-ir="#/proyecto/medibase">Caso</button><button data-ir="#/sobre">Sobre mí</button><button data-ir="#/contacto">Contacto</button></div>
+    <button class="b" id="ocultar" aria-pressed="false">Ocultar controles</button>
+  </div>
+  <div class="lienzo"><iframe title="Dirección 3 con la combinación elegida" src="../../direcciones/direccion-3-un-marco.html?solo=1"></iframe></div>
+</main>
+<dialog id="d-copiar" aria-labelledby="d-t"><h2 id="d-t">Tu combinación</h2><p class="nota" id="d-nota"></p><textarea readonly aria-label="Texto de la combinación"></textarea><form method="dialog" class="pie"><button class="b fuerte" style="grid-column:1/-1">Cerrar</button></form></dialog>
+<script src="fuentes.js"></script><script src="paletas.js"></script><script src="lab.js"></script>
+</body>
+</html>

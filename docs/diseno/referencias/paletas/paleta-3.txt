@@ -1,0 +1,31 @@
+/* Portafolio 3 - https://coolors.co/134d9c-0e7c7b-17bebb-d4f4dd-d62246 */
+
+- CSV
+
+134d9c,0e7c7b,17bebb,d4f4dd,d62246
+
+- With #
+
+#134d9c, #0e7c7b, #17bebb, #d4f4dd, #d62246
+
+- Array
+
+["134d9c","0e7c7b","17bebb","d4f4dd","d62246"]
+
+- Object
+
+{"Steel Azure":"134d9c","Teal":"0e7c7b","Tropical Teal":"17bebb","Frosted Mint":"d4f4dd","Raspberry":"d62246"}
+
+- Extended Array
+
+[{"name":"Steel Azure","hex":"134d9c","rgb":[19,77,156],"cmyk":[88,51,0,39],"hsb":[215,88,61],"hsl":[215,78,34],"lab":[34,13,-48]},{"name":"Teal","hex":"0e7c7b","rgb":[14,124,123],"cmyk":[89,0,1,51],"hsb":[179,89,49],"hsl":[179,80,27],"lab":[47,-28,-8]},{"name":"Tropical Teal","hex":"17bebb","rgb":[23,190,187],"cmyk":[88,0,2,25],"hsb":[179,88,75],"hsl":[179,78,42],"lab":[70,-39,-10]},{"name":"Frosted Mint","hex":"d4f4dd","rgb":[212,244,221],"cmyk":[13,0,9,4],"hsb":[137,13,96],"hsl":[137,59,89],"lab":[93,-15,8]},{"name":"Raspberry","hex":"d62246","rgb":[214,34,70],"cmyk":[0,84,67,16],"hsb":[348,84,84],"hsl":[348,73,49],"lab":[47,67,27]}]
+
+- XML
+
+<palette>
+  <color name="Steel Azure" hex="134d9c" r="19" g="77" b="156" />
+  <color name="Teal" hex="0e7c7b" r="14" g="124" b="123" />
+  <color name="Tropical Teal" hex="17bebb" r="23" g="190" b="187" />
+  <color name="Frosted Mint" hex="d4f4dd" r="212" g="244" b="221" />
+  <color name="Raspberry" hex="d62246" r="214" g="34" b="70" />
+</palette>

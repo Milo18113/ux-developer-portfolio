@@ -1,0 +1,31 @@
+/* Portafolio 2 - https://coolors.co/134d9c-e4fde1-f45b69-74776b-48483a */
+
+- CSV
+
+134d9c,e4fde1,f45b69,74776b,48483a
+
+- With #
+
+#134d9c, #e4fde1, #f45b69, #74776b, #48483a
+
+- Array
+
+["134d9c","e4fde1","f45b69","74776b","48483a"]
+
+- Object
+
+{"Steel Azure":"134d9c","Frosted Mint":"e4fde1","Bubblegum Pink":"f45b69","Grey Olive":"74776b","Charcoal Brown":"48483a"}
+
+- Extended Array
+
+[{"name":"Steel Azure","hex":"134d9c","rgb":[19,77,156],"cmyk":[88,51,0,39],"hsb":[215,88,61],"hsl":[215,78,34],"lab":[34,13,-48]},{"name":"Frosted Mint","hex":"e4fde1","rgb":[228,253,225],"cmyk":[10,0,11,1],"hsb":[114,11,99],"hsl":[114,88,94],"lab":[97,-13,11]},{"name":"Bubblegum Pink","hex":"f45b69","rgb":[244,91,105],"cmyk":[0,63,57,4],"hsb":[355,63,96],"hsl":[355,87,66],"lab":[60,60,24]},{"name":"Grey Olive","hex":"74776b","rgb":[116,119,107],"cmyk":[3,0,10,53],"hsb":[75,10,47],"hsl":[75,5,44],"lab":[49,-3,6]},{"name":"Charcoal Brown","hex":"48483a","rgb":[72,72,58],"cmyk":[0,0,19,72],"hsb":[60,19,28],"hsl":[60,11,25],"lab":[30,-3,8]}]
+
+- XML
+
+<palette>
+  <color name="Steel Azure" hex="134d9c" r="19" g="77" b="156" />
+  <color name="Frosted Mint" hex="e4fde1" r="228" g="253" b="225" />
+  <color name="Bubblegum Pink" hex="f45b69" r="244" g="91" b="105" />
+  <color name="Grey Olive" hex="74776b" r="116" g="119" b="107" />
+  <color name="Charcoal Brown" hex="48483a" r="72" g="72" b="58" />
+</palette>

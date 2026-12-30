@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "direcciones",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "4630", "--bind", "127.0.0.1", "--directory", "docs/diseno"],
+      "port": 4630
+    }
+  ]
+}

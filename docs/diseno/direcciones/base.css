@@ -1,0 +1,53 @@
+/* Base compartida: reset, fuentes y marco del tile.
+   Lo que cambia entre direcciones (color, tipografía, layout) va en cada tile, bajo .product */
+
+@font-face { font-family: 'Newsreader'; src: url('../fonts/newsreader-latin-opsz-normal.woff2') format('woff2'); font-weight: 200 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Newsreader'; src: url('../fonts/newsreader-latin-opsz-italic.woff2') format('woff2'); font-weight: 200 800; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; src: url('../fonts/instrument-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Archivo'; src: url('../fonts/archivo-latin-wdth-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: 'Host Grotesk'; src: url('../fonts/host-grotesk-latin-wght-normal.woff2') format('woff2'); font-weight: 300 800; font-display: swap; }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: #e9e9ea; color: #1b1b1d; }
+img { display: block; max-width: 100%; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; text-align: inherit; }
+a { color: inherit; }
+ul, ol { padding: 0; list-style: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Marco del tile: NO es parte del producto ---------- */
+.tile-frame { font: 400 16px/1.55 'Instrument Sans', system-ui, sans-serif; padding: 40px clamp(20px, 5vw, 72px); }
+.tile-frame h1 { font-size: 34px; line-height: 1.15; font-weight: 600; margin: 6px 0 12px; }
+.tile-frame h2 { font-size: 22px; line-height: 1.25; font-weight: 600; margin-bottom: 6px; }
+.tile-frame p { max-width: 68ch; }
+.tile-frame .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.tile-frame .chips li { border: 1px solid #8a8a90; border-radius: 99px; padding: 4px 14px; font-size: 14px; }
+.tile-frame .tile-nav { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 28px; font-size: 15px; }
+.tile-frame .tile-nav a { padding: 10px 0; }
+.tile-frame .muestras { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.tile-frame .muestras li { width: 150px; font-size: 13px; line-height: 1.4; }
+.tile-frame .muestras i { display: block; height: 72px; border-radius: 6px; border: 1px solid #0002; margin-bottom: 6px; }
+.tile-frame .telefonos { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 24px; }
+.tile-frame .telefono { width: 390px; max-width: 100%; }
+.tile-frame .telefono iframe { width: 100%; height: 800px; border: 0; border-radius: 34px; box-shadow: 0 0 0 9px #17171a; background: #fff; display: block; }
+.tile-frame .telefono figcaption { margin-top: 20px; font-size: 14px; }
+.tile-frame .visitas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; margin-top: 18px; }
+.tile-frame .visitas h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+.tile-frame :focus-visible { outline: 3px solid #1b1b1d; outline-offset: 3px; }
+
+/* Hoja de estados: cada celda lleva dentro un .product real */
+.estados { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 24px; padding: 0 clamp(20px, 5vw, 72px) 48px; }
+.estados > div > p { font: 600 14px/1.4 'Instrument Sans', system-ui, sans-serif; margin-bottom: 8px; }
+.estados .product { padding: 28px; }
+
+/* Vista de solo producto, la que usan los marcos de teléfono */
+.solo .tile-frame, .solo .estados { display: none; }
+.solo body { background: none; }
+.solo { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

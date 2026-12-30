@@ -1,0 +1,32 @@
+/* Familia de cables. Usa el marco y los tokens de ../conceptos-ronda-2/conceptos.css */
+.fijo { position: sticky; top: 0; z-index: 5; background: #fff; padding: 12px 0; margin-bottom: 40px; border-bottom: 1px solid #85858c; }
+.fijo .mandos { margin: 0; gap: 10px 18px; } .fijo .mandos legend { display: none; } .fijo .mandos button { min-height: 44px; padding: 4px 9px; } .fijo .muestra { font-size: 17px; }
+.concepto { scroll-margin-top: 80px; padding-bottom: 88px; }
+.intro { grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); }
+.par-pantallas { display: grid; grid-template-columns: minmax(0, 1fr) 22.2%; gap: 20px; align-items: start; }
+.par-pantallas .movil { border-radius: 22px; max-width: none; }
+.lienzo svg.red { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.lienzo svg path { fill: none; stroke-linejoin: round; }
+.l { stroke: var(--c); stroke-width: var(--g); transition: opacity .25s; }
+.golpe { stroke: transparent; stroke-width: 46; pointer-events: stroke; }
+.punto { fill: var(--fondo); stroke: var(--c); stroke-width: var(--gp, 6); transition: opacity .25s; }
+.apagado { opacity: .16; }
+.hab-n { position: absolute; white-space: nowrap; line-height: 1; font-size: calc(var(--f) * var(--u)); }
+.txt { position: absolute; line-height: 1.3; } .txt b { font-weight: 650; display: block; } .txt span { color: var(--suave); }
+.chico { font-size: calc(18 * var(--u)); }
+
+/* Cables: con trazo fino, el nombre va sobre la línea */
+.rama { position: absolute; left: calc(40 * var(--u)); font-weight: 600; font-size: calc(26 * var(--u)); line-height: 1; transition: opacity .25s; text-decoration: none; }
+[data-g=grueso] .rama { color: #000; }
+
+/* Conexiones */
+.con-h, .con-p { position: absolute; transition: opacity .25s; text-align: left; } .con-h { white-space: nowrap; font-size: calc(var(--f) * var(--u)); line-height: 1.1; }
+.con-p { line-height: 1.25; min-height: calc(62 * var(--u)); } .con-p b { font-weight: 650; font-size: calc(25 * var(--u)); display: block; } .con-p span { color: var(--suave); display: block; font-size: calc(18 * var(--u)); min-height: 1.25em; }
+.movil .con-p { min-height: calc(44 * var(--u)); } .movil .con-p b { font-size: calc(16 * var(--u)); } .movil .con-p span { display: none; }
+
+/* Un hilo: se dibuja una vez al aparecer y otra al señalarlo */
+.hilo path.l { stroke-dasharray: 1; stroke-dashoffset: 0; stroke-linecap: round; }
+.hilo.dibuja path.l { animation: dibuja 1s cubic-bezier(.6, 0, .3, 1) both; animation-delay: calc(var(--i) * .75s); }
+@keyframes dibuja { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .hilo.dibuja path.l { animation: none; } }
+@media (max-width: 760px) { .par-pantallas { grid-template-columns: 1fr; } .fijo { position: static; } }
